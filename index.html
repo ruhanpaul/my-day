@@ -14,8 +14,6 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#101214);--ink:light-dark(#111418,#f3f5f7);--soft:light-dark(#4a5260,#b9c0ca);
@@ -29,7 +27,7 @@
 :root.xl{--fs:24px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.45 "Atkinson Hyperlegible",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:640px;margin:0 auto;padding:calc(16px + var(--sa-t)) 16px calc(120px + var(--sa-b))}
 h1{font-size:1.7em;line-height:1.1;margin:.2em 0 .1em}
 h2{font-size:1.25em;line-height:1.2;margin:1.4em 0 .5em}
@@ -81,8 +79,8 @@ label{display:block;font-weight:700;margin:.8em 0 .3em}
 .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
 .entry:last-child{border-bottom:0}
 .entry .v{font-weight:700;font-size:1.1em}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:8px 8px calc(8px + var(--sa-b));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;z-index:5}
-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:16px;color:var(--soft);text-decoration:none;font-weight:700;font-size:.9em;gap:2px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:8px 8px calc(8px + var(--sa-b));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;z-index:5}
+nav a{padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:16px;color:var(--soft);text-decoration:none;font-weight:700;font-size:.78em;gap:2px}
 nav a svg{width:30px;height:30px}
 nav a[aria-current=page]{background:var(--pri);color:var(--priInk)}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -105,6 +103,29 @@ dialog h2{margin-top:0}
 .warn{background:var(--late);color:var(--lateInk);border-radius:16px;padding:12px 14px;font-weight:700}
 .steps{padding-left:1.3em}.steps li{margin:.35em 0}
 details summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+.dayBar{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px;align-items:center;margin:16px 0 8px}
+.dayBar button{font-size:1.6em;padding:0;line-height:1}
+.dayName{text-align:center;line-height:1.2}.dayName b{display:block;font-size:1.3em}.dayName span{color:var(--soft)}
+.dgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dgrid.dow span{text-align:center;font-size:.75em;color:var(--soft);font-weight:700}
+.wk{display:flex;flex-direction:column;align-items:center;gap:2px}
+.day{min-height:52px;width:100%;padding:2px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;background:var(--bg);border:2px solid var(--line)}
+.day i{display:block;width:9px;height:9px;border-radius:50%;background:transparent}
+.day.all i,.k.all{background:var(--okInk)}.day.some i,.k.some{background:var(--dueLine)}.day.none i,.k.none{background:var(--lateInk)}.day.open i,.day.plan i{background:var(--line)}
+.day.today{border-color:var(--pri)}
+.day.sel{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+.day.sel i{box-shadow:0 0 0 2px var(--priInk)}
+.day.out{opacity:.45}
+.cal{padding:12px}
+.calHead{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;text-align:center;margin-bottom:8px}
+.calHead button{font-size:1.5em;padding:0;min-height:52px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--soft)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.k{display:inline-block;width:12px;height:12px;border-radius:50%}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.days button{min-height:52px;padding:0}
+.days button[aria-pressed=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+button:disabled{opacity:.45;cursor:default}
 hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
 </style>
@@ -112,9 +133,10 @@ hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 <body>
 <main id="app" aria-live="polite"><h1>My day</h1><p class="muted">Loading…</p></main>
 <nav aria-label="Sections">
-  <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Today</a>
+  <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 7.9l5.6 8.2" transform="rotate(0)"/></svg>Medicines</a>
+  <a href="#walk" data-v="walk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l2-4 3 1 2 3 2 1M12 15l-1-4"/></svg>Walk</a>
   <a href="#health" data-v="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Health</a>
-  <a href="#setup" data-v="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Setup</a>
+  <a href="#setup" data-v="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Setup</a>
 </nav>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -151,7 +173,15 @@ function load() {
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; }
 }
-try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+let persisted = false;
+function askPersist() {
+  try {
+    if (!navigator.storage || !navigator.storage.persist) return;
+    navigator.storage.persisted().then(p => { if (p) { persisted = true; return; } return navigator.storage.persist().then(ok => { persisted = ok; }); }).catch(() => {});
+  } catch (e) {}
+}
+askPersist();
+document.addEventListener('pointerdown', askPersist, {once: true});
 
 /* ---------- small helpers ---------- */
 let toastT;
@@ -190,25 +220,65 @@ const ICON = {
 };
 
 /* ---------- medicines ---------- */
-function dosesToday() {
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const ICS_DAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+const everyDay = m => !Array.isArray(m.days) || !m.days.length || m.days.length >= 7;
+function medActive(m, k) {
+  if (m.start && k < m.start) return false;
+  if (m.end && k > m.end) return false;
+  return everyDay(m) || m.days.includes(parseDay(k).getDay());
+}
+function dosesOn(k) {
   const out = [];
-  S.meds.forEach(m => (m.times || []).forEach(t => out.push({m, t, key: m.id + '@' + t})));
+  S.meds.forEach(m => { if (medActive(m, k)) (m.times || []).forEach(t => out.push({m, t, key: m.id + '@' + t})); });
   return out.sort((a, b) => toMin(a.t) - toMin(b.t));
 }
-function doseState(d, takenMap, nm) {
+const dosesToday = () => dosesOn(dk(new Date()));
+function doseState(d, takenMap, k) {
   if (takenMap[d.key]) return 'taken';
-  const diff = nm - toMin(d.t);
+  const today = dk(new Date());
+  if (k > today) return 'future';
+  if (k < today) return 'missed';
+  const diff = nowMin() - toMin(d.t);
   if (diff < 0) return 'upcoming';
   return diff <= 120 ? 'due' : 'late';
 }
-let lastDueKeys = null;
-function nextLine(doses, taken, nm) {
-  const due = doses.filter(d => ['due', 'late'].includes(doseState(d, taken, nm)));
-  if (due.length) return `<p class="warn" style="background:var(--due);color:inherit;border:2px solid var(--dueLine)">Time for: ${due.map(d => esc(d.m.name)).join(', ')}</p>`;
-  const nx = doses.find(d => doseState(d, taken, nm) === 'upcoming');
-  if (nx) return `<p class="muted">Next medicine at <b style="color:var(--ink)">${esc(fmtT(nx.t))}</b></p>`;
-  return doses.length ? '<p class="muted">All of today\'s medicines are taken.</p>' : '';
+function dayStatus(k) {
+  const ds = dosesOn(k); if (!ds.length) return '';
+  const t = S.taken[k] || {}, n = ds.filter(d => t[d.key]).length, today = dk(new Date());
+  if (n === ds.length) return 'all';
+  if (k > today) return 'plan';
+  if (k === today) return n ? 'some' : 'open';
+  return n ? 'some' : 'none';
 }
+function schedText(m) {
+  const parts = [];
+  parts.push(everyDay(m) ? 'Every day' : m.days.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(i => DOW[i]).join(', '));
+  if (m.end) parts.push('until ' + parseDay(m.end).toLocaleDateString([], {day: 'numeric', month: 'short'}));
+  return parts.join(' · ');
+}
+function daysLeft(m) {
+  if (m.stock === null || m.stock === undefined || m.stock === '') return null;
+  const per = (+m.per || 1) * (m.times || []).length * (everyDay(m) ? 1 : m.days.length / 7);
+  return per > 0 ? Math.floor(m.stock / per) : null;
+}
+const lowStock = () => S.meds.filter(m => { const d = daysLeft(m); return d !== null && d < 7 && (!m.end || m.end >= dk(new Date())); });
+function adjustStock(medId, sign) {
+  const m = S.meds.find(x => x.id === medId);
+  if (m && typeof m.stock === 'number') m.stock = Math.max(0, Math.round((m.stock + sign * (+m.per || 1)) * 100) / 100);
+}
+let lastDueKeys = null;
+function backupDue() {
+  const P = S.profile, today = dk(new Date());
+  if (!S.meds.length && !S.logs.length) return false;
+  if (!P.firstUse) { P.firstUse = today; save(); }
+  if (P.backupSnooze && P.backupSnooze > today) return false;
+  const since = P.lastBackup || P.firstUse;
+  return (parseDay(today) - parseDay(since)) / 864e5 >= 30;
+}
+let sel = null;           // selected day key on the medicines screen
+let calOpen = false, calMonth = null;
+const isStandalone = () => { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } };
 
 /* ---------- walk ---------- */
 const walkMinutes = k => (S.walks[k] || []).reduce((a, w) => a + w.min, 0);
@@ -234,31 +304,98 @@ function showBirthday() {
   return birthdayToday() && P.greetYear !== y;
 }
 
+function nextLine(doses, taken) {
+  const k = dk(new Date());
+  const due = doses.filter(d => ['due', 'late'].includes(doseState(d, taken, k)));
+  if (due.length) return `<p class="warn" style="background:var(--due);color:inherit;border:2px solid var(--dueLine)">Time for: ${due.map(d => esc(d.m.name)).join(', ')}</p>`;
+  const nx = doses.find(d => doseState(d, taken, k) === 'upcoming');
+  if (nx) return `<p class="muted">Next medicine at <b style="color:var(--ink)">${esc(fmtT(nx.t))}</b></p>`;
+  return doses.length ? '<p class="muted">All of today\'s medicines are taken.</p>' : '';
+}
+function addDays(k, n) { const d = parseDay(k); d.setDate(d.getDate() + n); return dk(d); }
+const STATUS_WORD = {all: 'all taken', some: 'some taken', none: 'none taken', open: 'not taken yet', plan: 'planned'};
+function dayCell(k, today, inMonth) {
+  const d = parseDay(k), st = dayStatus(k);
+  const lab = `${d.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'})}${st ? ', ' + STATUS_WORD[st] : ''}`;
+  return `<button class="day ${st}${k === sel ? ' sel' : ''}${k === today ? ' today' : ''}${inMonth === false ? ' out' : ''}" data-day="${k}" aria-label="${esc(lab)}" aria-pressed="${k === sel}"><span>${d.getDate()}</span><i></i></button>`;
+}
+function calendarHtml(today) {
+  const first = parseDay(sel); first.setDate(1);
+  if (calMonth) { const [y, m] = calMonth.split('-').map(Number); first.setFullYear(y, m - 1, 1); }
+  const start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+  const cells = [...Array(42)].map((_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
+  const rows = cells.filter((d, i) => i < 35 || cells.slice(35).some(x => x.getMonth() === first.getMonth()));
+  return `<div class="card cal">
+    <div class="calHead"><button data-mon="-1" aria-label="Previous month">‹</button><b>${esc(first.toLocaleDateString([], {month: 'long', year: 'numeric'}))}</b><button data-mon="1" aria-label="Next month">›</button></div>
+    <div class="dgrid dow">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="dgrid">${rows.map(d => dayCell(dk(d), today, d.getMonth() === first.getMonth())).join('')}</div>
+    <p class="key small"><span><i class="k all"></i>All taken</span><span><i class="k some"></i>Some taken</span><span><i class="k none"></i>Missed</span></p>
+  </div>`;
+}
 function viewToday() {
-  const P = S.profile, now = new Date(), k = dk(now), nm = nowMin();
-  const taken = S.taken[k] || {};
-  const doses = dosesToday();
-  let nextMarked = false;
+  const P = S.profile, now = new Date(), today = dk(now);
+  if (!sel) sel = today;
+  const taken = S.taken[sel] || {};
+  const doses = dosesOn(sel);
   const dueKeys = [];
+  let nextMarked = false;
   const rows = doses.map(d => {
-    const st = doseState(d, taken, nm);
-    if (st === 'due') dueKeys.push(d.key);
+    const st = doseState(d, taken, sel);
+    if (st === 'due' && sel === today) dueKeys.push(d.key);
     let tag = '';
-    if (st === 'taken') tag = `Taken at ${esc(taken[d.key])}`;
+    if (st === 'taken') tag = taken[d.key] === 'later' ? 'Marked as taken' : `Taken at ${esc(taken[d.key])}`;
     else if (st === 'due') tag = 'Time to take it now';
     else if (st === 'late') tag = 'Not taken yet';
+    else if (st === 'missed') tag = 'Not marked as taken';
+    else if (st === 'future') tag = 'Planned';
     else if (!nextMarked) { tag = 'Next'; nextMarked = true; }
     const btn = st === 'taken'
       ? `<button data-undo="${esc(d.key)}" aria-label="Undo ${esc(d.m.name)} at ${esc(fmtT(d.t))}">Undo</button>`
-      : `<button class="pri" data-take="${esc(d.key)}">${ICON.check} Taken</button>`;
-    return `<div class="card dose ${st}">
+      : st === 'future' ? '' : `<button class="pri" data-take="${esc(d.key)}">${ICON.check} Taken</button>`;
+    return `<div class="card dose ${st === 'missed' ? 'late' : st}">
       <div><div class="t">${esc(fmtT(d.t))}</div><div class="n">${esc(d.m.name)}${d.m.dose ? ' · ' + esc(d.m.dose) : ''}</div>
       ${d.m.note ? `<div class="s">${esc(d.m.note)}</div>` : ''}${tag ? `<div class="tag small">${tag}</div>` : ''}</div>${btn}</div>`;
   }).join('');
-  if (lastDueKeys && dueKeys.some(x => !lastDueKeys.includes(x)) && document.visibilityState === 'visible') chime();
-  lastDueKeys = dueKeys;
-
+  if (sel === today) {
+    if (lastDueKeys && dueKeys.some(x => !lastDueKeys.includes(x)) && document.visibilityState === 'visible') chime();
+    lastDueKeys = dueKeys;
+  }
   const done = doses.filter(d => taken[d.key]).length;
+  const week = [...Array(7)].map((_, i) => { const s = parseDay(sel); s.setDate(s.getDate() - ((s.getDay() + 6) % 7) + i); return dk(s); });
+  const selD = parseDay(sel);
+  const selLabel = sel === today ? 'Today' : sel === addDays(today, -1) ? 'Yesterday' : sel === addDays(today, 1) ? 'Tomorrow' : selD.toLocaleDateString([], {weekday: 'long'});
+  const low = lowStock();
+  const showInstall = !isStandalone() && !P.hideInstall;
+  return `
+  ${!canSave ? '<p class="warn">This phone is not letting the app save. Open it from its own web address in Safari, not inside another app.</p>' : ''}
+  <h1>${esc(greeting())}${P.name ? ', ' + esc(P.name) : ''}</h1>
+  <p class="date">${esc(now.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'}))}</p>
+  ${showBirthday() ? `<section class="hero" aria-label="Birthday message"><h2>Happy birthday${P.name ? ', ' + esc(P.name) : ''}!</h2>${P.message ? `<p>${esc(P.message).replace(/\n/g, '<br>')}</p>` : ''}${P.from ? `<p><b>With love, ${esc(P.from)}</b></p>` : ''}<button class="wide" data-act="greetOk">Thank you</button></section>` : ''}
+  ${showInstall && !S.meds.length ? installCard() : ''}
+  ${backupDue() ? `<div class="card" style="border-color:var(--dueLine)"><p><b>Time to save a backup</b></p><p class="small">It keeps his medicines and readings safe if the phone is changed or cleared. Save it to Notes or send it to family.</p><div class="grid2"><button class="pri" data-act="backup">Save backup</button><button data-act="backupLater">Later</button></div></div>` : ''}
+  ${sel === today ? nextLine(doses, taken) : ''}
+  ${low.map(m => `<p class="warn">Running low: ${esc(m.name)}, about ${daysLeft(m)} day${daysLeft(m) === 1 ? '' : 's'} left. Time to buy more.</p>`).join('')}
+  <div class="dayBar">
+    <button data-step="-1" aria-label="Previous day">‹</button>
+    <div class="dayName"><b>${esc(selLabel)}</b><span>${esc(selD.toLocaleDateString([], {day: 'numeric', month: 'long', year: selD.getFullYear() === now.getFullYear() ? undefined : 'numeric'}))}</span></div>
+    <button data-step="1" aria-label="Next day">›</button>
+  </div>
+  <div class="dgrid week">${week.map(k => `<div class="wk"><span class="small muted">${esc(parseDay(k).toLocaleDateString([], {weekday: 'narrow'}))}</span>${dayCell(k, today)}</div>`).join('')}</div>
+  <div class="grid2" style="margin:10px 0 4px">
+    <button data-act="cal" aria-expanded="${calOpen}">${calOpen ? 'Hide calendar' : 'Show calendar'}</button>
+    <button data-act="goToday" ${sel === today ? 'disabled' : ''}>Back to today</button>
+  </div>
+  ${calOpen ? calendarHtml(today) : ''}
+  <h2>Medicines${doses.length ? ` <span class="muted small">(${done} of ${doses.length} taken)</span>` : ''}</h2>
+  ${rows || (S.meds.length ? '<div class="card"><p>No medicines on this day.</p></div>' : `<div class="card"><p>No medicines added yet.</p><button class="pri wide" data-act="addMed">Add a medicine</button></div>`)}
+  ${S.meds.length ? '<button class="wide" data-go="setup" style="margin-top:8px">Change medicines</button>' : ''}
+  ${showInstall && S.meds.length ? installCard() : ''}`;
+}
+function installCard() {
+  return `<div class="card" style="margin:16px 0;border-color:var(--pri)"><p><b>Make My Day an app on the home screen</b></p><p class="small">One tap to open, keeps his information safer, and nothing to install.</p><div class="grid2"><button class="pri" data-act="install">Show me how</button><button data-act="hideInstall">Not now</button></div></div>`;
+}
+function viewWalk() {
+  const now = new Date(), k = dk(now);
   const W = S.walk, wm = walkMinutes(k), goal = Math.max(1, +W.goal || 30);
   const week = [...Array(7)].map((_, i) => { const d = new Date(now); d.setDate(d.getDate() - 6 + i); return d; });
   const maxM = Math.max(goal, ...week.map(d => walkMinutes(dk(d))));
@@ -278,25 +415,14 @@ function viewToday() {
       <div class="grid2"><button data-add="10">+ 10 min</button><button data-add="20">+ 20 min</button></div>
       ${(S.walks[k] || []).length ? '<div class="row" style="justify-content:center"><button class="link" data-act="walkUndo">Remove the last walk</button></div>' : ''}`;
   }
-
-  return `
-  ${!canSave ? '<p class="warn">This phone is not letting the app save. Open it from its own web address in Safari, not inside another app.</p>' : ''}
-  <h1>${esc(greeting())}${P.name ? ', ' + esc(P.name) : ''}</h1>
-  <p class="date">${esc(now.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'}))}</p>
-  ${showBirthday() ? `<section class="hero" aria-label="Birthday message"><h2>Happy birthday${P.name ? ', ' + esc(P.name) : ''}!</h2>${P.message ? `<p>${esc(P.message).replace(/\n/g, '<br>')}</p>` : ''}${P.from ? `<p><b>With love, ${esc(P.from)}</b></p>` : ''}<button class="wide" data-act="greetOk">Thank you</button></section>` : ''}
-  ${nextLine(doses, taken, nm)}
-  <h2>Medicines${doses.length ? ` <span class="muted small">(${done} of ${doses.length} taken)</span>` : ''}</h2>
-  ${rows || `<div class="card"><p>No medicines added yet.</p><button class="pri wide" data-go="setup">Add medicines</button></div>`}
-  <h2>Today's walk</h2>
+  return `<h1>Walk</h1><p class="date">${esc(now.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'}))}</p>
   <div class="card">
     ${W.time ? `<p class="small muted">Usual time: ${esc(fmtT(W.time))}</p>` : ''}
     <p><b style="font-size:1.4em">${wm}</b> of ${goal} minutes${wm >= goal ? ' · <b>goal reached, well done</b>' : ''}</p>
     <div class="bar" role="img" aria-label="${wm} of ${goal} minutes"><i style="width:${Math.min(100, wm / goal * 100)}%"></i></div>
     <div style="margin-top:14px">${walkCtl}</div>
     <div class="week" aria-label="Walks over the last 7 days">${weekHtml}</div>
-  </div>
-  <h2>How are you today?</h2>
-  <button class="wide" data-go="health">Add a health reading</button>`;
+  </div>`;
 }
 
 const LOG_TYPES = {
@@ -341,9 +467,11 @@ function viewHealth() {
 function viewSetup() {
   const P = S.profile, W = S.walk;
   const meds = S.meds.map(m => `<div class="card"><div class="row"><div class="grow"><b>${esc(m.name)}</b>${m.dose ? ' · ' + esc(m.dose) : ''}
-    <div class="small muted">${(m.times || []).map(fmtT).map(esc).join(', ') || 'No time set'}${m.note ? ' · ' + esc(m.note) : ''}</div></div></div>
+    <div class="small muted">${(m.times || []).map(fmtT).map(esc).join(', ') || 'No time set'} · ${esc(schedText(m))}${m.note ? ' · ' + esc(m.note) : ''}</div>
+    ${daysLeft(m) !== null ? `<div class="small">${esc(m.stock)} left, about ${daysLeft(m)} days</div>` : ''}${m.end && m.end < dk(new Date()) ? '<div class="small muted">Finished</div>' : ''}</div></div>
     <div class="grid2" style="margin-top:10px"><button data-edit="${esc(m.id)}">Edit</button><button data-rm="${esc(m.id)}">Remove</button></div></div>`).join('');
   return `<h1>Setup</h1><p class="date">Names, medicines and reminders. Everything stays on this phone.</p>
+  ${isStandalone() ? '' : '<div class="card" style="border-color:var(--pri)"><p><b>Make it an app on the home screen</b></p><p class="small">Opens with one tap and keeps his information safer. Nothing is installed.</p><button class="pri wide" data-act="install">Show me how</button></div>'}
   <h2>Medicines</h2>
   ${meds || '<p class="muted">None yet.</p>'}
   <button class="pri wide" data-act="addMed">Add a medicine</button>
@@ -378,43 +506,90 @@ function viewSetup() {
 
   <hr>
   <h2>Backup</h2>
-  <p>Everything is kept only on this phone. Copy a backup now and then and keep it somewhere safe, such as Notes or a message to yourself.</p>
-  <div class="grid2"><button data-act="backup">Copy backup</button><button data-act="restore">Restore</button></div>
+  <p>Everything is kept only on this phone${persisted ? ', and Safari has agreed to keep it' : ''}. The app reminds you once a month to save a backup to Notes or a message.</p>
+  <p class="small muted">${S.profile.lastBackup ? 'Last backup: ' + esc(parseDay(S.profile.lastBackup).toLocaleDateString([], {day: 'numeric', month: 'long', year: 'numeric'})) : 'No backup saved yet.'}</p>
+  <div class="grid2"><button data-act="backup">Save backup</button><button data-act="restore">Restore</button></div>
   <p class="small muted" style="margin-top:24px">A gift made by Electron.</p>`;
 }
 
 /* ---------- dialogs ---------- */
 function medDialog(id) {
-  const m = S.meds.find(x => x.id === id) || {id: uid(), name: '', dose: '', note: '', times: ['08:00']};
+  const old = S.meds.find(x => x.id === id);
+  const m = old || {id: uid(), name: '', dose: '', note: '', times: ['08:00'], days: [], start: dk(new Date()), end: '', stock: null, per: 1};
   const times = (m.times && m.times.length ? m.times : ['08:00']).slice();
+  let days = everyDay(m) ? [] : m.days.slice();
+  let some = days.length > 0;
   const timeRows = () => times.map((t, i) => `<div class="timeRow"><input type="time" data-ti="${i}" value="${esc(t)}" aria-label="Time ${i + 1}">${times.length > 1 ? `<button data-trm="${i}" aria-label="Remove this time">Remove</button>` : ''}</div>`).join('');
-  openDlg(`<h2>${S.meds.some(x => x.id === m.id) ? 'Edit medicine' : 'Add a medicine'}</h2>
+  const dayBtns = () => [1, 2, 3, 4, 5, 6, 0].map(i => `<button data-dw="${i}" aria-pressed="${days.includes(i)}">${DOW[i]}</button>`).join('');
+  openDlg(`<h2>${old ? 'Edit medicine' : 'Add a medicine'}</h2>
     <label for="mName">Medicine name</label><input id="mName" value="${esc(m.name)}" autocomplete="off" autofocus>
     <label for="mDose">How much</label><input id="mDose" value="${esc(m.dose)}" placeholder="For example, 1 tablet" autocomplete="off">
     <label for="mNote">Note (optional)</label><input id="mNote" value="${esc(m.note)}" placeholder="For example, after food" autocomplete="off">
     <label>Times each day</label><div id="mTimes">${timeRows()}</div>
     <button class="wide" data-a="addTime">Add another time</button>
+    <label>Which days</label>
+    <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-every="1" aria-pressed="${!some}">Every day</button><button data-every="0" aria-pressed="${some}">Some days</button></div>
+    <div id="mDays" class="days" ${some ? '' : 'hidden'}>${dayBtns()}</div>
+    <div class="grid2">
+      <div><label for="mStart">Start date</label><input id="mStart" type="date" value="${esc(m.start || '')}"></div>
+      <div><label for="mEnd">Last day (optional)</label><input id="mEnd" type="date" value="${esc(m.end || '')}"></div>
+    </div>
+    <p class="small muted">Leave the last day empty if he keeps taking it.</p>
+    <div class="grid2">
+      <div><label for="mStock">Tablets left (optional)</label><input id="mStock" type="number" inputmode="decimal" min="0" value="${m.stock ?? ''}"></div>
+      <div><label for="mPer">Tablets each time</label><input id="mPer" type="number" inputmode="decimal" min="0.25" step="0.25" value="${esc(m.per || 1)}"></div>
+    </div>
+    <p class="small muted">With a tablet count, the app counts down as he taps Taken and warns a week before they run out.</p>
     <p class="warn" id="mErr" hidden></p>
     <div class="actions"><button data-a="cancel">Cancel</button><button class="pri" data-a="save">Save</button></div>`, el => {
-    const box = el.querySelector('#mTimes');
+    const box = el.querySelector('#mTimes'), dbox = el.querySelector('#mDays');
     const sync = () => box.querySelectorAll('[data-ti]').forEach(i => times[+i.dataset.ti] = i.value);
     const redraw = () => { box.innerHTML = timeRows(); };
     box.addEventListener('click', e => { const b = e.target.closest('[data-trm]'); if (b) { sync(); times.splice(+b.dataset.trm, 1); redraw(); } });
     el.querySelector('[data-a=addTime]').onclick = () => { sync(); times.push('20:00'); redraw(); };
+    el.querySelectorAll('[data-every]').forEach(b => b.onclick = () => {
+      some = b.dataset.every === '0'; dbox.hidden = !some;
+      el.querySelectorAll('[data-every]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    });
+    dbox.addEventListener('click', e => {
+      const b = e.target.closest('[data-dw]'); if (!b) return;
+      const i = +b.dataset.dw; days = days.includes(i) ? days.filter(x => x !== i) : [...days, i];
+      b.setAttribute('aria-pressed', days.includes(i));
+    });
     el.querySelector('[data-a=cancel]').onclick = closeDlg;
     el.querySelector('[data-a=save]').onclick = () => {
       sync();
-      const name = el.querySelector('#mName').value.trim();
+      const v = id => el.querySelector('#' + id).value.trim();
+      const name = v('mName');
       const ts = [...new Set(times.filter(Boolean))].sort((a, b) => toMin(a) - toMin(b));
       const err = el.querySelector('#mErr');
-      if (!name) { err.textContent = 'Please type the medicine name.'; err.hidden = false; return; }
-      if (!ts.length) { err.textContent = 'Please set at least one time.'; err.hidden = false; return; }
-      const rec = {id: m.id, name, dose: el.querySelector('#mDose').value.trim(), note: el.querySelector('#mNote').value.trim(), times: ts};
+      const bad = msg => { err.textContent = msg; err.hidden = false; };
+      if (!name) return bad('Please type the medicine name.');
+      if (!ts.length) return bad('Please set at least one time.');
+      if (some && !days.length) return bad('Please choose at least one day, or pick Every day.');
+      const start = v('mStart'), end = v('mEnd');
+      if (start && end && end < start) return bad('The last day is before the start date.');
+      const stockRaw = v('mStock'), per = +v('mPer') > 0 ? +v('mPer') : 1;
+      const rec = {id: m.id, name, dose: v('mDose'), note: v('mNote'), times: ts,
+        days: some && days.length < 7 ? days.slice().sort() : [], start, end,
+        stock: stockRaw === '' ? null : Math.max(0, +stockRaw), per};
       const i = S.meds.findIndex(x => x.id === m.id);
       if (i >= 0) S.meds[i] = rec; else S.meds.push(rec);
       save(); closeDlg(); render(); toast('Medicine saved');
     };
   });
+}
+function installDialog() {
+  const share = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share button" style="vertical-align:-7px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+  openDlg(`<h2>Put My Day on the home screen</h2>
+    <ol class="steps">
+      <li>Open this page in <b>Safari</b>.</li>
+      <li>Tap the Share button ${share} at the bottom of the screen.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li>
+      <li>From now on, open My Day from its heart icon on the home screen.</li>
+    </ol>
+    <p class="small">Nothing is downloaded from the App Store. The home screen icon keeps its own copy of the information, separate from Safari, so do this before entering medicines. If you already entered them here, tap <b>Save backup</b> in Setup first, then <b>Restore</b> inside the home screen app.</p>
+    <div class="actions" style="grid-template-columns:1fr"><button class="pri" data-a="ok">Got it</button></div>`, el => { el.querySelector('[data-a=ok]').onclick = closeDlg; });
 }
 
 function stampNow() { const d = new Date(); return dk(d) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
@@ -486,20 +661,24 @@ function fold(line) {
   out.push(cur); return out.join('\r\n');
 }
 function buildIcs() {
-  const d = new Date(), day = dk(d).replace(/-/g, '');
+  const d = new Date(), todayK = dk(d);
   const stamp = d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
   const ev = [];
-  const add = (uidv, t, summ, desc) => {
+  const add = (uidv, t, summ, desc, m) => {
     const hm = t.replace(':', '');
-    ev.push(['BEGIN:VEVENT', `UID:${uidv}-${hm}@daily-companion`, `DTSTAMP:${stamp}`, `DTSTART:${day}T${hm}00`, 'DURATION:PT15M', 'RRULE:FREQ=DAILY',
+    const startK = (m && m.start && m.start > todayK ? m.start : todayK).replace(/-/g, '');
+    let rule = m && !everyDay(m) ? 'RRULE:FREQ=WEEKLY;BYDAY=' + m.days.map(i => ICS_DAY[i]).join(',') : 'RRULE:FREQ=DAILY';
+    if (m && m.end) rule += ';UNTIL=' + m.end.replace(/-/g, '') + 'T235959';
+    ev.push(['BEGIN:VEVENT', `UID:${uidv}-${hm}@daily-companion`, `DTSTAMP:${stamp}`, `DTSTART:${startK}T${hm}00`, 'DURATION:PT15M', rule,
       `SUMMARY:${icsEsc(summ)}`, desc ? `DESCRIPTION:${icsEsc(desc)}` : '', 'TRANSP:TRANSPARENT',
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(summ)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].filter(Boolean));
   };
-  S.meds.forEach(m => (m.times || []).forEach(t => add('med-' + m.id, t, `Take ${m.name}${m.dose ? ' (' + m.dose + ')' : ''}`, m.note)));
+  S.meds.filter(m => !m.end || m.end >= todayK).forEach(m => (m.times || []).forEach(t => add('med-' + m.id, t, `Take ${m.name}${m.dose ? ' (' + m.dose + ')' : ''}`, m.note, m)));
   if (S.walk.time) add('walk', S.walk.time, 'Time for a walk', `Goal: ${S.walk.goal} minutes`);
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Electron//Daily Companion//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Medicines and walks', ...ev.flat(), 'END:VCALENDAR'];
   return {count: ev.length, text: lines.map(fold).join('\r\n') + '\r\n'};
 }
+
 function icsReady() {
   const r = buildIcs();
   if (!r.count) { toast('Add a medicine or a walk time first'); return null; }
@@ -527,7 +706,7 @@ async function icsShare() {
 }
 
 /* ---------- render & events ---------- */
-const VIEWS = {today: viewToday, health: viewHealth, setup: viewSetup};
+const VIEWS = {today: viewToday, walk: viewWalk, health: viewHealth, setup: viewSetup};
 let view = 'today';
 function route() { const h = location.hash.slice(1); view = VIEWS[h] ? h : 'today'; render(true); }
 function render(top) {
@@ -542,12 +721,17 @@ function go(v) { if (location.hash === '#' + v) route(); else location.hash = v;
 $('#app').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const k = dk(new Date()), D = b.dataset;
+  const day = sel || k;
   if (D.take) {
-    (S.taken[k] = S.taken[k] || {})[D.take] = fmtClock(new Date());
+    (S.taken[day] = S.taken[day] || {})[D.take] = day === k ? fmtClock(new Date()) : 'later';
+    adjustStock(D.take.split('@')[0], -1);
     save(); render(); toast('Well done');
   } else if (D.undo) {
-    if (S.taken[k]) delete S.taken[k][D.undo]; save(); render();
-  } else if (D.add) { addWalk(+D.add); render(); toast(`${D.add} minutes added`); }
+    if (S.taken[day] && S.taken[day][D.undo]) { delete S.taken[day][D.undo]; adjustStock(D.undo.split('@')[0], 1); }
+    save(); render();
+  } else if (D.day) { sel = D.day; render(); }
+  else if (D.step) { sel = addDays(sel || k, +D.step); calMonth = null; render(); }
+  else if (D.mon) { const base = calMonth ? parseDay(calMonth + '-01') : parseDay((sel || k).slice(0, 7) + '-01'); base.setMonth(base.getMonth() + +D.mon); calMonth = base.getFullYear() + '-' + p2(base.getMonth() + 1); render(); } else if (D.add) { addWalk(+D.add); render(); toast(`${D.add} minutes added`); }
   else if (D.go) go(D.go);
   else if (D.log) logDialog(D.log);
   else if (D.del) ask('Delete this reading?', 'It will be removed from the list.', 'Delete', () => { S.logs = S.logs.filter(l => l.id !== D.del); save(); render(); });
@@ -559,6 +743,10 @@ $('#app').addEventListener('click', e => {
 
 const ACT = {
   greetOk() { S.profile.greet = false; S.profile.greetYear = new Date().getFullYear(); save(); render(); },
+  cal() { calOpen = !calOpen; calMonth = null; render(); },
+  goToday() { sel = dk(new Date()); calMonth = null; render(); },
+  install: installDialog,
+  hideInstall() { S.profile.hideInstall = true; save(); render(); toast('You can find it again in Setup'); },
   walkStart() { S.walk.active = new Date().toISOString(); save(); render(); toast('Enjoy your walk'); },
   walkEnd() {
     const start = new Date(S.walk.active), mins = Math.round((Date.now() - start.getTime()) / 60000);
@@ -586,13 +774,20 @@ const ACT = {
     try { if (navigator.share) { await navigator.share({title: 'Health notes', text}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     copyOrShow(text, 'Copied. Paste it into a message.', 'Health notes');
   },
-  backup() { copyOrShow(JSON.stringify(S), 'Backup copied', 'Backup'); },
+  async backup() {
+    const P = S.profile, prev = P.lastBackup || ''; P.lastBackup = dk(new Date()); P.backupSnooze = ''; save();
+    const text = 'My Day backup ' + P.lastBackup + '\n' + JSON.stringify(S);
+    try { if (navigator.share) { await navigator.share({title: 'My Day backup', text}); render(); toast('Backup saved'); return; } }
+    catch (e) { if (e && e.name === 'AbortError') { P.lastBackup = prev; save(); return; } }
+    await copyOrShow(text, 'Backup copied. Paste it into Notes.', 'Backup'); render();
+  },
+  backupLater() { const d = new Date(); d.setDate(d.getDate() + 7); S.profile.backupSnooze = dk(d); save(); render(); },
   restore() {
     openDlg(`<h2>Restore a backup</h2><label for="rTxt">Paste the backup text here</label><textarea id="rTxt" autofocus></textarea><p class="warn" id="rErr" hidden></p><div class="actions"><button data-a="cancel">Cancel</button><button class="pri" data-a="ok">Restore</button></div>`, el => {
       el.querySelector('[data-a=cancel]').onclick = closeDlg;
       el.querySelector('[data-a=ok]').onclick = () => {
         try {
-          const o = JSON.parse(el.querySelector('#rTxt').value);
+          const raw = el.querySelector('#rTxt').value, o = JSON.parse(raw.slice(raw.indexOf('{')));
           if (!o || !Array.isArray(o.meds) || !Array.isArray(o.logs)) throw 0;
           const b = blank(); S = {...b, ...o, profile: {...b.profile, ...o.profile}, walk: {...b.walk, ...o.walk}};
           save(); closeDlg(); render(); toast('Backup restored');
