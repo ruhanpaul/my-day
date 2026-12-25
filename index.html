@@ -543,11 +543,14 @@ function showBirthday() {
 
 function nextLine(doses, taken) {
   const k = medToday();
+  const uns = doses.filter(d => doseState(d, taken, k) === 'unsure');
+  const unsLine = uns.length ? `<p class="warn" style="background:var(--due);color:inherit;border:1px solid var(--dueLine)">Not sure about: ${uns.map(d => esc(d.m.name) + ' (' + esc(fmtT(d.t)) + ')').join(', ')}. Check the pill box.</p>` : '';
   const due = doses.filter(d => ['due', 'late'].includes(doseState(d, taken, k)));
-  if (due.length) return `<p class="warn" style="background:var(--due);color:inherit;border:2px solid var(--dueLine)">Time for: ${due.map(d => esc(d.m.name) + ' (' + esc(fmtT(d.t)) + ')').join(', ')}</p>`;
+  if (due.length) return unsLine + `<p class="warn" style="background:var(--due);color:inherit;border:2px solid var(--dueLine)">Time for: ${due.map(d => esc(d.m.name) + ' (' + esc(fmtT(d.t)) + ')').join(', ')}</p>`;
   const nx = doses.find(d => doseState(d, taken, k) === 'upcoming');
-  if (nx) return `<p class="muted">Next medicine at <b style="color:var(--ink)">${esc(fmtT(nx.t))}</b></p>`;
-  return doses.length ? '<p class="muted">All of today\'s medicines are taken.</p>' : '';
+  if (nx) return unsLine + `<p class="muted">Next medicine at <b style="color:var(--ink)">${esc(fmtT(nx.t))}</b></p>`;
+  if (uns.length) return unsLine;
+  return doses.length && doses.every(d => taken[d.key]) ? '<p class="muted">All of today\'s medicines are taken.</p>' : '';
 }
 function addDays(k, n) { const d = parseDay(k); d.setDate(d.getDate() + n); return dk(d); }
 const STATUS_WORD = {all: 'all taken', some: 'some taken', none: 'none taken', open: 'not taken yet', plan: 'planned'};
