@@ -901,7 +901,7 @@ function heroHtml(today, doses) {
   if (!doses.length) { word = S.meds.length ? 'FREE DAY' : 'SET UP'; plate = '—'; }
   else if (anyUnsure) { word = 'CHECK'; plate = 'BOX'; }
   else if (allDone) { word = 'ALL TAKEN'; plate = last || 'DONE'; }
-  else { word = 'NEXT'; plate = next ? next.t : '—'; }
+  else { word = 'NEXT'; plate = next ? fmtT(next.t) : '—'; }
   const state = !doses.length ? 'none' : anyUnsure ? 'unsure' : allDone ? 'done' : 'waiting';
   return `<section id="hero" class="room st-${state}" aria-label="${esc(word + ' ' + plate)}">
     <div class="casing"><div class="glass">
