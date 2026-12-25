@@ -127,6 +127,73 @@ details summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
 .days button{min-height:52px;padding:0}
 .days button[aria-pressed=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
 button:disabled{opacity:.45;cursor:default}
+.win{background:var(--card);border-radius:22px;overflow:hidden;margin:14px 0;border:3px solid transparent}
+.win.st-due,.win.st-late{border-color:var(--dueLine)}
+.win.st-taken{border-color:var(--okInk)}
+.win.st-unsure{border-color:#8d95a1}
+.wbody{padding:14px 16px 16px}
+.wtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wtop .t{font-size:1.45em;font-weight:700;line-height:1.1}
+.wst{font-weight:700;font-size:.85em;padding:3px 10px;border-radius:999px;background:var(--bg)}
+.st-taken .wst{background:var(--ok);color:var(--okInk)}
+.st-due .wst,.st-late .wst{background:var(--due)}
+.st-missed .wst{background:var(--late);color:var(--lateInk)}
+.win .n{font-weight:700;margin-top:4px}.win .s{font-size:.85em;color:var(--soft)}
+.locked{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:56px;border-radius:16px;background:var(--ok);color:var(--okInk);font-weight:700}
+.hold{position:relative;margin-top:12px;min-height:68px;font-size:1.1em;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overflow:hidden;animation:breathe 2.6s ease-in-out infinite}
+.hold .ring{position:absolute;inset:0;background:rgba(255,255,255,.28);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.hold span:last-child{position:relative;pointer-events:none}
+.hold.holding .ring{transform:scaleX(1);transition:transform .65s linear}
+.st-future .hold{animation:none}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,179,71,.0)}50%{box-shadow:0 0 0 8px rgba(255,179,71,.45)}}
+.scene{position:relative;height:150px;overflow:hidden;background:#6b4a33}
+.sky{position:absolute;left:14px;right:14px;top:12px;bottom:34px;border-radius:8px 8px 0 0;overflow:hidden;transition:background .9s}
+.sun .sky{background:linear-gradient(#cfd8e0,#e7ecef)}
+.moon .sky{background:linear-gradient(#1c2333,#2c3548)}
+.sun.st-taken .sky{background:linear-gradient(hsl(calc(205deg + var(--tint)),80%,62%),#ffe4a1)}
+.moon.st-taken .sky{background:linear-gradient(hsl(calc(228deg + var(--tint)),45%,22%),#3b3a5a)}
+.orb{position:absolute;width:44px;height:44px;border-radius:50%;right:22%;top:16px;transition:all .9s}
+.sun .orb{background:#f4e7c0;opacity:.5}
+.sun.st-taken .orb{background:#ffd23f;opacity:1;box-shadow:0 0 30px 10px rgba(255,210,63,.75)}
+.moon .orb{background:#8d93a3;opacity:.4;box-shadow:inset -10px -4px 0 0 #2c3548}
+.moon.st-taken .orb{background:#f6f1d5;opacity:1;box-shadow:inset -10px -4px 0 0 #3b3a5a,0 0 18px 2px rgba(246,241,213,.5)}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity .9s;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 55%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 25%,#fff,transparent)}
+.moon.st-taken .stars{opacity:1}
+.fog{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.65));transition:opacity .9s}
+.moon .fog{background:linear-gradient(rgba(30,36,52,0),rgba(30,36,52,.5))}
+.st-taken .fog{opacity:0}
+.cloud{position:absolute;height:26px;border-radius:20px;background:#d5d9df;opacity:0;transition:opacity .6s}
+.cloud.c1{width:90px;left:12%;top:26px}.cloud.c2{width:120px;left:42%;top:52px}
+.cloud::before{content:"";position:absolute;width:40px;height:34px;border-radius:50%;background:inherit;left:18px;top:-14px}
+.st-unsure .cloud{opacity:.95}
+.st-unsure .sky{background:linear-gradient(#a9afb8,#c9cdd3)!important}
+.st-unsure .orb{opacity:.15}
+.sh{position:absolute;top:12px;bottom:34px;width:calc(50% - 14px);background:repeating-linear-gradient(#3d7a8c 0 9px,#33687a 9px 12px);transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.sh.l{left:14px;transform-origin:left;transform:scaleX(.55)}
+.sh.r{right:14px;transform-origin:right;transform:scaleX(.55)}
+.st-taken .sh{transform:scaleX(.13)}
+.st-missed .sh{transform:scaleX(1);filter:grayscale(.7)}
+.st-future .sh{transform:scaleX(.8);filter:grayscale(.4)}
+.opening .sh{animation:openSh .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes openSh{from{transform:scaleX(.55)}to{transform:scaleX(.13)}}
+.opening .sky{animation:flood .9s ease-out}
+@keyframes flood{from{filter:brightness(.7) saturate(.4)}to{filter:none}}
+.bar{position:absolute;background:#5a3d29}
+.bar.v{width:6px;left:calc(50% - 3px);top:12px;bottom:34px}
+.bar.h{height:6px;left:14px;right:14px;top:calc(12px + (150px - 46px) / 2 - 3px)}
+.sill{position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(#a7764f,#8a5e3e);display:flex;align-items:flex-end;gap:8px;padding:0 12px 4px}
+.sun.st-taken .sill{background:linear-gradient(#e3a95f,#b98146)}
+.daycard{background:#fffdf6;color:#222;border-radius:6px;padding:2px 7px;line-height:1;text-align:center;font-size:11px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.3);margin-bottom:4px}
+.daycard span{display:block}.daycard b{display:block;font-size:17px;margin-top:1px}
+.plant{width:28px;height:40px;margin-bottom:-2px}
+.lamp{width:16px;height:22px;border-radius:8px 8px 3px 3px;background:#6d6a62;margin:0 0 6px auto;position:relative}
+.sun .lamp{display:none}
+.moon.st-taken .lamp{background:#ffcf70;box-shadow:0 0 22px 10px rgba(255,207,112,.7)}
+.stamp{position:absolute;right:12px;bottom:8px;background:#fffdf6;color:#1b4d2a;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.moon .stamp{right:38px}
+.undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + var(--sa-b));z-index:21;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 6px 6px 20px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.undo button{min-height:48px;background:var(--bg);color:var(--ink);border:0;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.hold{animation:none}.opening .sh,.opening .sky{animation:none}.sh,.sky,.orb{transition:none}}
 hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
 </style>
@@ -141,6 +208,7 @@ hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 </nav>
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
+<div class="undo" id="undo" role="status" hidden><span>Marked as taken</span><button type="button">Undo</button></div>
 <script>
 {
 const KEY = 'dailyCompanion.v1';
@@ -153,12 +221,15 @@ const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMin
 const toMin = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + (m || 0); };
 const fmtT = t => { const d = new Date(); d.setHours(Math.floor(toMin(t) / 60), toMin(t) % 60, 0, 0); return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); };
 const fmtClock = d => d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+const medToday = () => dk(new Date(Date.now() - 4 * 3600e3));
+const sortMin = t => { const m = toMin(t); return m < 240 ? m + 1440 : m; };
+const nowAdj = () => { const m = nowMin(); return m < 240 ? m + 1440 : m; };
 const parseDay = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 
 const blank = () => ({
   profile: {name: '', from: '', message: '', birthday: '', greet: false, greetYear: 0, big: false},
   meds: [], walk: {goal: 30, time: '', active: null},
-  taken: {}, walks: {}, logs: []
+  taken: {}, unsure: {}, walks: {}, logs: []
 });
 
 let canSave = true;
@@ -232,21 +303,22 @@ function medActive(m, k) {
 function dosesOn(k) {
   const out = [];
   S.meds.forEach(m => { if (medActive(m, k)) (m.times || []).forEach(t => out.push({m, t, key: m.id + '@' + t})); });
-  return out.sort((a, b) => toMin(a.t) - toMin(b.t));
+  return out.sort((a, b) => sortMin(a.t) - sortMin(b.t));
 }
-const dosesToday = () => dosesOn(dk(new Date()));
+const dosesToday = () => dosesOn(medToday());
 function doseState(d, takenMap, k) {
   if (takenMap[d.key]) return 'taken';
-  const today = dk(new Date());
+  if (S.unsure[k] && S.unsure[k][d.key]) return 'unsure';
+  const today = medToday();
   if (k > today) return 'future';
   if (k < today) return 'missed';
-  const diff = nowMin() - toMin(d.t);
+  const diff = nowAdj() - sortMin(d.t);
   if (diff < 0) return 'upcoming';
   return diff <= 120 ? 'due' : 'late';
 }
 function dayStatus(k) {
   const ds = dosesOn(k); if (!ds.length) return '';
-  const t = S.taken[k] || {}, n = ds.filter(d => t[d.key]).length, today = dk(new Date());
+  const t = S.taken[k] || {}, n = ds.filter(d => t[d.key]).length, today = medToday();
   if (n === ds.length) return 'all';
   if (k > today) return 'plan';
   if (k === today) return n ? 'some' : 'open';
@@ -306,7 +378,7 @@ function showBirthday() {
 }
 
 function nextLine(doses, taken) {
-  const k = dk(new Date());
+  const k = medToday();
   const due = doses.filter(d => ['due', 'late'].includes(doseState(d, taken, k)));
   if (due.length) return `<p class="warn" style="background:var(--due);color:inherit;border:2px solid var(--dueLine)">Time for: ${due.map(d => esc(d.m.name)).join(', ')}</p>`;
   const nx = doses.find(d => doseState(d, taken, k) === 'upcoming');
@@ -334,28 +406,17 @@ function calendarHtml(today) {
   </div>`;
 }
 function viewToday() {
-  const P = S.profile, now = new Date(), today = dk(now);
+  const P = S.profile, now = new Date(), today = medToday();
   if (!sel) sel = today;
   const taken = S.taken[sel] || {};
   const doses = dosesOn(sel);
   const dueKeys = [];
-  let nextMarked = false;
   const rows = doses.map(d => {
-    const st = doseState(d, taken, sel);
+    let st = doseState(d, taken, sel);
     if (st === 'due' && sel === today) dueKeys.push(d.key);
-    let tag = '';
-    if (st === 'taken') tag = taken[d.key] === 'later' ? 'Marked as taken' : `Taken at ${esc(taken[d.key])}`;
-    else if (st === 'due') tag = 'Time to take it now';
-    else if (st === 'late') tag = 'Not taken yet';
-    else if (st === 'missed') tag = 'Not marked as taken';
-    else if (st === 'future') tag = 'Planned';
-    else if (!nextMarked) { tag = 'Next'; nextMarked = true; }
-    const btn = st === 'taken'
-      ? `<button data-undo="${esc(d.key)}" aria-label="Undo ${esc(d.m.name)} at ${esc(fmtT(d.t))}">Undo</button>`
-      : st === 'future' ? '' : `<button class="pri" data-take="${esc(d.key)}">${ICON.check} Taken</button>`;
-    return `<div class="card dose ${st === 'missed' ? 'late' : st}">
-      <div><div class="t">${esc(fmtT(d.t))}</div><div class="n">${esc(d.m.name)}${d.m.dose ? ' · ' + esc(d.m.dose) : ''}</div>
-      ${d.m.note ? `<div class="s">${esc(d.m.note)}</div>` : ''}${tag ? `<div class="tag small">${tag}</div>` : ''}</div>${btn}</div>`;
+    if (st === 'upcoming') st = 'waiting';
+    const op = justOpened === sel + '|' + d.key; if (op) justOpened = null;
+    return windowCard(d, st, sel, op);
   }).join('');
   if (sel === today) {
     if (lastDueKeys && dueKeys.some(x => !lastDueKeys.includes(x)) && document.visibilityState === 'visible') chime();
@@ -706,6 +767,100 @@ async function icsShare() {
   }
 }
 
+/* ---------- sun and moon window ---------- */
+const PLANTS = [
+  c => `<path d="M14 30V18" stroke="#3f7d3a" stroke-width="2.5"/><circle cx="14" cy="14" r="5" fill="${c}"/><circle cx="14" cy="14" r="2" fill="#ffe28a"/><path d="M14 24c-4-1-6-4-6-6 3 0 5 2 6 6zM14 22c4-1 6-4 6-6-3 0-5 2-6 6z" fill="#4f9a48"/>`,
+  c => `<path d="M14 30V12M14 20l-6-5M14 17l6-5" stroke="#3f7d3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="14" r="3.5" fill="${c}"/><circle cx="20" cy="11" r="3.5" fill="${c}"/><circle cx="14" cy="10" r="3.5" fill="${c}"/>`,
+  c => `<path d="M14 30c0-8-7-10-9-16 6 1 9 6 9 16zM14 30c0-8 7-10 9-16-6 1-9 6-9 16zM14 30V10" fill="#5aa152" stroke="#3f7d3a" stroke-width="1.5"/><circle cx="14" cy="9" r="3" fill="${c}"/>`,
+  c => `<rect x="11" y="10" width="6" height="20" rx="3" fill="#5aa152"/><path d="M11 18H7v-5M17 22h4v-6" stroke="#5aa152" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="14" cy="9" r="2.5" fill="${c}"/>`,
+  c => `<path d="M14 30V16" stroke="#3f7d3a" stroke-width="2.5"/><path d="M14 8l2 4 4 .6-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.6z" fill="${c}"/><path d="M14 26c-5 0-7-3-7-5 3 0 6 2 7 5z" fill="#4f9a48"/>`
+];
+const FLOWERS = ['#e2557a', '#f29d38', '#8a63d2', '#e0473c', '#2f8fd8', '#d94fb0', '#f2c230'];
+function dayIndex(k) { return Math.round(parseDay(k).getTime() / 864e5); }
+function plantSvg(k) {
+  const i = dayIndex(k), c = FLOWERS[i % FLOWERS.length];
+  return `<svg class="plant" viewBox="0 0 28 40" aria-hidden="true">${PLANTS[i % PLANTS.length](c)}<path d="M7 30h14l-2 9H9z" fill="#b8653a"/><rect x="6" y="29" width="16" height="3" rx="1" fill="#9c5230"/></svg>`;
+}
+const isDayTime = t => { const h = +t.slice(0, 2); return h >= 5 && h < 17; };
+function stampText(k, v) {
+  const wd = parseDay(k).toLocaleDateString([], {weekday: 'short'});
+  return v === 'later' ? `${wd} • marked later` : `${wd} • ${v}`;
+}
+function windowCard(d, st, k, opening) {
+  const day = isDayTime(d.t), taken = S.taken[k] || {};
+  const tint = (dayIndex(k) % 7) * 6 - 18;
+  const dd = parseDay(k);
+  const card = `<span class="daycard"><span>${esc(dd.toLocaleDateString([], {weekday: 'short'}).toUpperCase())}</span><b>${dd.getDate()}</b></span>`;
+  const stamp = st === 'taken' ? `<span class="stamp">${esc(stampText(k, taken[d.key]))}</span>` : '';
+  const scene = `<div class="scene ${day ? 'sun' : 'moon'} st-${st}${opening ? ' opening' : ''}" style="--tint:${tint}deg" aria-hidden="true">
+    <div class="sky"><i class="orb"></i><i class="stars"></i><i class="fog"></i><i class="cloud c1"></i><i class="cloud c2"></i></div>
+    <i class="sh l"></i><i class="sh r"></i><i class="bar v"></i><i class="bar h"></i>
+    <div class="sill">${card}${plantSvg(k)}<i class="lamp"></i>${stamp}</div>
+  </div>`;
+  const STATUS = {
+    waiting: 'Not taken yet', due: 'Time to take it now', late: 'Not taken yet',
+    taken: taken[d.key] === 'later' ? 'Taken (marked later)' : `Taken at ${taken[d.key]}`,
+    unsure: 'Not sure if taken', missed: 'Not marked as taken', future: 'Planned'
+  };
+  let act = '';
+  if (st === 'taken') act = `<div class="locked">${ICON.check} Done for this time</div><button class="link small" data-undo="${esc(d.key)}">Tapped by mistake? Undo</button>`;
+  else if (st === 'unsure') act = `<p class="small">Check the pill box or strip before taking another one.</p><div class="grid2"><button class="pri" data-take="${esc(d.key)}">I took it</button><button data-sure="${esc(d.key)}">Not yet</button></div>`;
+  else if (st !== 'future') act = `<button class="hold pri wide" data-hold="${esc(d.key)}"><span class="ring" aria-hidden="true"></span><span>Hold when taken</span></button><button class="link small" data-unsure="${esc(d.key)}">Not sure if I took it</button>`;
+  return `<article class="win st-${st}" aria-label="${esc(d.m.name)} at ${esc(fmtT(d.t))}: ${esc(STATUS[st] || '')}">
+    ${scene}
+    <div class="wbody">
+      <div class="wtop"><div class="t">${esc(fmtT(d.t))}</div><div class="wst">${esc(STATUS[st] || '')}</div></div>
+      <div class="n">${esc(d.m.name)}${d.m.dose ? ' · ' + esc(d.m.dose) : ''}</div>
+      ${d.m.note ? `<div class="s">${esc(d.m.note)}</div>` : ''}
+      ${act}
+    </div></article>`;
+}
+let justOpened = null, undoT = null;
+function chimeDone() {
+  if (!actx) return;
+  try {
+    [523, 784].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.18;
+      o.frequency.value = f; o.type = 'triangle'; g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.3, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.95);
+    });
+  } catch (e) {}
+}
+function markTaken(key) {
+  const mt = medToday(), day = sel || mt;
+  const prevUnsure = !!(S.unsure[day] && S.unsure[day][key]);
+  if ((S.taken[day] || {})[key]) return;
+  (S.taken[day] = S.taken[day] || {})[key] = day === mt ? fmtClock(new Date()) : 'later';
+  if (S.unsure[day]) delete S.unsure[day][key];
+  adjustStock(key.split('@')[0], -1);
+  save(); justOpened = day + '|' + key; chimeDone(); render();
+  showUndo(() => {
+    if (S.taken[day] && S.taken[day][key]) { delete S.taken[day][key]; adjustStock(key.split('@')[0], 1); }
+    if (prevUnsure) (S.unsure[day] = S.unsure[day] || {})[key] = 1;
+    save(); render();
+  });
+}
+function showUndo(fn) {
+  const u = $('#undo'); clearTimeout(undoT);
+  u.hidden = false; u.querySelector('button').onclick = () => { u.hidden = true; clearTimeout(undoT); fn(); toast('Undone'); };
+  undoT = setTimeout(() => { u.hidden = true; }, 5000);
+}
+let holdT = null, holdBtn = null, quietUntil = 0;
+$('#app').addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-hold]'); if (!b) return;
+  unlockAudio(); holdBtn = b; b.classList.add('holding');
+  holdT = setTimeout(() => { holdT = null; const k = b.dataset.hold; b.classList.remove('holding'); holdBtn = null; quietUntil = Date.now() + 700; markTaken(k); }, 650);
+});
+function cancelHold(e) {
+  if (!holdBtn) return;
+  const early = !!holdT; clearTimeout(holdT); holdT = null;
+  holdBtn.classList.remove('holding'); holdBtn = null;
+  if (early && e.type === 'pointerup') toast('Keep holding until the ring fills');
+}
+['pointerup', 'pointercancel'].forEach(t => $('#app').addEventListener(t, cancelHold));
+$('#app').addEventListener('contextmenu', e => { if (e.target.closest('[data-hold]')) e.preventDefault(); });
+
 /* ---------- render & events ---------- */
 const VIEWS = {today: viewToday, walk: viewWalk, health: viewHealth, setup: viewSetup};
 let view = 'today';
@@ -720,19 +875,19 @@ function render(top) {
 function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
 
 $('#app').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const k = dk(new Date()), D = b.dataset;
-  const day = sel || k;
-  if (D.take) {
-    (S.taken[day] = S.taken[day] || {})[D.take] = day === k ? fmtClock(new Date()) : 'later';
-    adjustStock(D.take.split('@')[0], -1);
-    save(); render(); toast('Well done');
-  } else if (D.undo) {
+  const b = e.target.closest('button'); if (!b || Date.now() < quietUntil) return;
+  const k = dk(new Date()), D = b.dataset, mt = medToday();
+  const day = sel || mt;
+  if (D.hold) { if (e.detail === 0) markTaken(D.hold); }
+  else if (D.take) markTaken(D.take);
+  else if (D.unsure) { (S.unsure[day] = S.unsure[day] || {})[D.unsure] = 1; save(); render(); }
+  else if (D.sure) { if (S.unsure[day]) delete S.unsure[day][D.sure]; save(); render(); }
+  else if (D.undo) {
     if (S.taken[day] && S.taken[day][D.undo]) { delete S.taken[day][D.undo]; adjustStock(D.undo.split('@')[0], 1); }
     save(); render();
   } else if (D.day) { sel = D.day; render(); }
-  else if (D.step) { sel = addDays(sel || k, +D.step); calMonth = null; render(); }
-  else if (D.mon) { const base = calMonth ? parseDay(calMonth + '-01') : parseDay((sel || k).slice(0, 7) + '-01'); base.setMonth(base.getMonth() + +D.mon); calMonth = base.getFullYear() + '-' + p2(base.getMonth() + 1); render(); } else if (D.add) { addWalk(+D.add); render(); toast(`${D.add} minutes added`); }
+  else if (D.step) { sel = addDays(day, +D.step); calMonth = null; render(); }
+  else if (D.mon) { const base = calMonth ? parseDay(calMonth + '-01') : parseDay(day.slice(0, 7) + '-01'); base.setMonth(base.getMonth() + +D.mon); calMonth = base.getFullYear() + '-' + p2(base.getMonth() + 1); render(); } else if (D.add) { addWalk(+D.add); render(); toast(`${D.add} minutes added`); }
   else if (D.go) go(D.go);
   else if (D.log) logDialog(D.log);
   else if (D.del) ask('Delete this reading?', 'It will be removed from the list.', 'Delete', () => { S.logs = S.logs.filter(l => l.id !== D.del); save(); render(); });
@@ -745,7 +900,7 @@ $('#app').addEventListener('click', e => {
 const ACT = {
   greetOk() { S.profile.greet = false; S.profile.greetYear = new Date().getFullYear(); save(); render(); },
   cal() { calOpen = !calOpen; calMonth = null; render(); },
-  goToday() { sel = dk(new Date()); calMonth = null; render(); },
+  goToday() { sel = medToday(); calMonth = null; render(); },
   install: installDialog,
   hideInstall() { S.profile.hideInstall = true; save(); render(); toast('You can find it again in Setup'); },
   walkStart() { S.walk.active = new Date().toISOString(); save(); render(); toast('Enjoy your walk'); },
@@ -802,7 +957,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
 addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { S = load(); render(); } });
 addEventListener('storage', e => { if (e.key === KEY) { S = load(); render(); } });
-setInterval(() => { if (document.visibilityState === 'visible' && !dlg.open && view === 'today') render(); }, 30000);
+setInterval(() => { if (document.visibilityState === 'visible' && !dlg.open && !holdBtn && view === 'today') render(); }, 30000);
 route();
 
 try {
