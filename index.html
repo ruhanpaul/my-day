@@ -143,7 +143,7 @@ button:disabled{opacity:.45;cursor:default}
 .hold{position:relative;margin-top:12px;min-height:68px;font-size:1.1em;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overflow:hidden;animation:breathe 2.6s ease-in-out infinite}
 .hold .ring{position:absolute;inset:0;background:rgba(255,255,255,.28);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .hold span:last-child{position:relative;pointer-events:none}
-.hold.holding .ring{transform:scaleX(1);transition:transform .65s linear}
+.hold.holding .ring{transform:scaleX(1);transition:transform .45s linear}
 .st-future .hold{animation:none}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,179,71,.0)}50%{box-shadow:0 0 0 8px rgba(255,179,71,.45)}}
 .scene{position:relative;height:150px;overflow:hidden;background:#6b4a33}
@@ -183,7 +183,8 @@ button:disabled{opacity:.45;cursor:default}
 .sun.st-taken .sill{background:linear-gradient(#e3a95f,#b98146)}
 .daycard{background:#fffdf6;color:#222;border-radius:6px;padding:2px 7px;line-height:1;text-align:center;font-size:11px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.3);margin-bottom:4px}
 .daycard span{display:block}.daycard b{display:block;font-size:17px;margin-top:1px}
-.plant{width:28px;height:40px;margin-bottom:-2px}
+.plant{width:30px;height:38px;margin-bottom:0;color:#3b2f24}
+.moon .plant{color:#1c1a1f}
 .lamp{width:16px;height:22px;border-radius:8px 8px 3px 3px;background:#6d6a62;margin:0 0 6px auto;position:relative}
 .sun .lamp{display:none}
 .moon.st-taken .lamp{background:#ffcf70;box-shadow:0 0 22px 10px rgba(255,207,112,.7)}
@@ -192,6 +193,61 @@ button:disabled{opacity:.45;cursor:default}
 .undo{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + var(--sa-b));z-index:21;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 6px 6px 20px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .undo button{min-height:48px;background:var(--bg);color:var(--ink);border:0;border-radius:999px}
 @media(prefers-reduced-motion:reduce){.hold{animation:none}.opening .sh,.opening .sky{animation:none}.sh,.sky,.orb{transition:none}}
+:root{--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:.005em}
+.t,.stamp,.dayName span,.day span{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.room{position:relative;margin:8px -16px 12px;padding:14px 16px 0;background:var(--wall,#e3ddd2);overflow:hidden;--wall-ink:#2f2a24;color:#2f2a24;isolation:isolate}
+.room::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.18));pointer-events:none;z-index:0}
+.room::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.room.dusk{color:#e9e3d8;--wall-ink:#e9e3d8}
+.casing{position:relative;z-index:1;height:clamp(170px,30vh,230px);border-radius:3px;padding:12px;background:linear-gradient(#f4efe6,#d9d1c3);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -1px 0 rgba(0,0,0,.15) inset,0 6px 14px -8px rgba(0,0,0,.45)}
+.dusk .casing{background:linear-gradient(#5b554d,#3e3a35)}
+.glass{position:relative;height:100%;overflow:hidden;border-radius:1px;box-shadow:inset 0 10px 14px -6px rgba(0,0,0,.45),inset 8px 0 10px -8px rgba(0,0,0,.35),inset -8px 0 10px -8px rgba(0,0,0,.35)}
+.glass::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.55);z-index:8}
+.sky2{position:absolute;inset:0;background:linear-gradient(var(--z),var(--m) 58%,var(--hz))}
+.stars2{position:absolute;inset:0;opacity:var(--stars,0);background:radial-gradient(1px 1px at 12% 20%,#fff,transparent),radial-gradient(1.4px 1.4px at 27% 44%,#fff,transparent),radial-gradient(1px 1px at 38% 14%,#e8ecff,transparent),radial-gradient(1.8px 1.8px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 64% 52%,#fff,transparent),radial-gradient(1.3px 1.3px at 76% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 40%,#fff,transparent),radial-gradient(1px 1px at 46% 62%,#dfe6ff,transparent),radial-gradient(1.5px 1.5px at 8% 58%,#fff,transparent),radial-gradient(1px 1px at 93% 12%,#fff,transparent)}
+.orb2{position:absolute;left:var(--ox,70%);top:var(--oy,30%);width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff6dc,#f6d58a 60%,#eab866);opacity:var(--sun,0);box-shadow:0 0 34px 12px rgba(246,213,138,.45)}
+.room:not(.isday) .orb2{opacity:var(--moon,0);background:radial-gradient(circle at 40% 40%,#f4f0e0,#cfc9b6);box-shadow:inset -8px -3px 0 0 rgba(20,28,46,.75),0 0 16px 2px rgba(240,236,220,.25)}
+.band{position:absolute;left:0;width:200%;height:26%;will-change:transform;opacity:.85;background:radial-gradient(40px 9px at 12% 50%,var(--cl),transparent 70%),radial-gradient(70px 12px at 30% 60%,var(--cl),transparent 70%),radial-gradient(50px 8px at 47% 40%,var(--cl),transparent 70%),radial-gradient(40px 9px at 62% 50%,var(--cl),transparent 70%),radial-gradient(70px 12px at 80% 60%,var(--cl),transparent 70%),radial-gradient(50px 8px at 97% 40%,var(--cl),transparent 70%);animation:drift linear infinite}
+.b1{top:14%;animation-duration:140s}.b2{top:38%;animation-duration:210s;opacity:.6}.b3{top:60%;animation-duration:300s;opacity:.45}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.shade{position:absolute;inset:0;transform:translate3d(0,-100%,0);transition:transform .65s cubic-bezier(.22,1,.36,1);background:linear-gradient(#efe8da,#e4dccb);box-shadow:0 4px 8px -4px rgba(0,0,0,.4);z-index:5}
+.shade::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(90deg,rgba(120,100,70,.08) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(120,100,70,.06) 0 1px,transparent 1px 4px)}
+.shade i{position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(#d8b878,#a8823e);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+.st-waiting.isday .shade{transform:translate3d(0,-65%,0)}
+.st-unsure .shade{transform:translate3d(0,-80%,0)}
+.frost{position:absolute;inset:0;z-index:6;opacity:0;transition:opacity .65s;background:radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 60% 70%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 80% 25%,rgba(255,255,255,.6),transparent),linear-gradient(rgba(214,208,196,.6),rgba(196,186,170,.72))}
+.st-unsure .frost{opacity:1}
+.mull{position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 3px),#efe9de calc(50% - 3px),#d2c9b9 calc(50% + 3px),transparent calc(50% + 3px)),linear-gradient(transparent calc(55% - 3px),#efe9de calc(55% - 3px),#cfc6b5 calc(55% + 3px),transparent calc(55% + 3px))}
+.dusk .mull{background:linear-gradient(90deg,transparent calc(50% - 3px),#5d5750 calc(50% - 3px),#3c3833 calc(50% + 3px),transparent calc(50% + 3px)),linear-gradient(transparent calc(55% - 3px),#5d5750 calc(55% - 3px),#3c3833 calc(55% + 3px),transparent calc(55% + 3px))}
+.ledge{position:relative;z-index:3;height:74px;margin:0 -16px;padding:0 20px;display:flex;align-items:flex-end;gap:14px;background:linear-gradient(#b7895c 0,#a37649 22%,#7f5a37 23%,#6e4c2e 100%);box-shadow:0 1px 0 rgba(255,236,200,.55) inset,0 -6px 10px -6px rgba(0,0,0,.4)}
+.ledge::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='80'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .3' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .15 0 0 0 0 .07 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='400' height='80' filter='url(%23g)'/%3E%3C/svg%3E");background-size:400px 80px}
+.flip{position:relative;margin:0 0 20px;min-height:0;width:54px;padding:4px 0 5px;border:0;border-radius:4px;background:linear-gradient(#fbf8f1,#ece6d9);color:#2a2520;line-height:1;text-align:center;box-shadow:0 1px 0 #fff inset,0 3px 4px -1px rgba(0,0,0,.45);font-weight:400}
+.flip span{display:block;font:700 11px/1 var(--serif);letter-spacing:.12em;color:#9a3b2c;border-bottom:1px solid rgba(0,0,0,.12);padding-bottom:3px}
+.flip b{display:block;font:600 24px/1.05 var(--mono);font-variant-numeric:tabular-nums;margin-top:3px}
+.sil{width:34px;height:42px;margin-bottom:21px;color:rgba(40,30,22,.82);filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.plate{margin:0 0 14px auto;padding:5px 12px;border-radius:3px;background:linear-gradient(#e2c48a,#b8924f 55%,#a88343);color:#3a2a12;text-align:center;line-height:1.05;box-shadow:0 1px 0 rgba(255,248,220,.8) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 2px 3px rgba(0,0,0,.35);min-width:92px}
+.plate span{display:block;font:700 11px/1.2 var(--serif);letter-spacing:.14em}
+.plate b{display:block;font:600 20px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.lantern{width:24px;height:44px;margin-bottom:21px;position:relative;display:none}
+.lantern::before{content:"";position:absolute;left:3px;right:3px;top:0;height:6px;border-radius:3px 3px 0 0;background:#a8823e}
+.lantern i{position:absolute;left:2px;right:2px;top:6px;bottom:4px;border-radius:9px 9px 4px 4px;background:rgba(200,196,186,.35);border:1px solid rgba(255,255,255,.35)}
+.lantern::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:2px;background:#8f6c31}
+.room:not(.isday) .lantern{display:block}
+.room:not(.isday).st-done .lantern i{background:radial-gradient(circle at 50% 55%,#fff3cf,#ffc865 55%,#e09a3a);box-shadow:0 0 18px 6px rgba(255,190,90,.6)}
+.pool{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .65s;background:radial-gradient(60% 55% at 80% 85%,rgba(255,196,110,.45),transparent 70%)}
+.room:not(.isday).st-done .pool{opacity:1}
+.beam{position:absolute;left:18%;right:18%;bottom:0;height:86px;z-index:4;pointer-events:none;opacity:0;transform:skewX(var(--skew,0deg));transition:opacity .65s}
+.beam i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 48%,rgba(60,40,20,.18) 48% 52%,transparent 52%),linear-gradient(rgba(255,226,160,.0),rgba(255,226,160,.38))}
+.isday.st-done .beam{opacity:1}
+.hush{position:absolute;inset:0;z-index:8;pointer-events:none;background:rgba(22,18,12,.14);opacity:0;transition:opacity .65s}
+.st-waiting .hush{opacity:1}
+.st-unsure .hush{opacity:1;background:rgba(120,104,80,.14)}
+.scrub{position:absolute;left:8px;top:8px;z-index:10;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 16px);background:rgba(250,246,238,.94);color:#2a2520;border-radius:6px;padding:6px;font-size:13px}
+.scrub[hidden]{display:none}
+.scrub button{min-height:36px;padding:0 8px;font-size:13px;border-radius:6px}
+.scrubNow{align-self:center;font-family:var(--mono);padding:0 6px}
+@media(prefers-reduced-motion:reduce){.band{animation:none}.shade,.frost,.pool,.beam,.hush{transition:none}}
 hr{border:0;border-top:2px solid var(--line);margin:24px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
 </style>
@@ -268,7 +324,7 @@ function ask(title, text, yes, onYes) {
 let actx;
 function unlockAudio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); } catch (e) {} }
 function chime() {
-  if (!actx) return;
+  if (!actx || S.profile.mute) return;
   try {
     [660, 880, 990].forEach((f, i) => {
       const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.35;
@@ -429,7 +485,7 @@ function viewToday() {
   return `
   ${!canSave ? '<p class="warn">This phone is not letting the app save. Open it from its own web address in Safari, not inside another app.</p>' : ''}
   <h1>${esc(greeting())}${P.name ? ', ' + esc(P.name) : ''}</h1>
-  <p class="date">${esc(now.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'}))}</p>
+  ${heroHtml(today, dosesOn(today))}
   ${showBirthday() ? `<section class="hero" aria-label="Birthday message"><h2>Happy birthday${P.name ? ', ' + esc(P.name) : ''}!</h2>${P.message ? `<p>${esc(P.message).replace(/\n/g, '<br>')}</p>` : ''}${P.from ? `<p><b>With love, ${esc(P.from)}</b></p>` : ''}<button class="wide" data-act="greetOk">Thank you</button></section>` : ''}
   ${showInstall && !S.meds.length ? installCard() : ''}
   ${backupDue() ? `<div class="card" style="border-color:var(--dueLine)"><p><b>Time to save a backup</b></p><p class="small">It keeps his medicines and readings safe if the phone is changed or cleared. Save it to Notes or send it to family.</p><div class="grid2"><button class="pri" data-act="backup">Save backup</button><button data-act="backupLater">Later</button></div></div>` : ''}
@@ -561,6 +617,9 @@ function viewSetup() {
 
   <h2>Text size</h2>
   <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-size="0" aria-pressed="${!P.big}">Large</button><button data-size="1" aria-pressed="${!!P.big}">Extra large</button></div>
+
+  <h2>Sounds</h2>
+  <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-act="soundOn" aria-pressed="${!P.mute}">On</button><button data-act="soundOff" aria-pressed="${!!P.mute}">Off</button></div>
 
   <button class="pri wide" data-act="saveSetup" style="margin-top:24px">Save</button>
 
@@ -765,20 +824,108 @@ async function icsShare() {
   }
 }
 
-/* ---------- sun and moon window ---------- */
-const PLANTS = [
-  c => `<path d="M14 30V18" stroke="#3f7d3a" stroke-width="2.5"/><circle cx="14" cy="14" r="5" fill="${c}"/><circle cx="14" cy="14" r="2" fill="#ffe28a"/><path d="M14 24c-4-1-6-4-6-6 3 0 5 2 6 6zM14 22c4-1 6-4 6-6-3 0-5 2-6 6z" fill="#4f9a48"/>`,
-  c => `<path d="M14 30V12M14 20l-6-5M14 17l6-5" stroke="#3f7d3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="14" r="3.5" fill="${c}"/><circle cx="20" cy="11" r="3.5" fill="${c}"/><circle cx="14" cy="10" r="3.5" fill="${c}"/>`,
-  c => `<path d="M14 30c0-8-7-10-9-16 6 1 9 6 9 16zM14 30c0-8 7-10 9-16-6 1-9 6-9 16zM14 30V10" fill="#5aa152" stroke="#3f7d3a" stroke-width="1.5"/><circle cx="14" cy="9" r="3" fill="${c}"/>`,
-  c => `<rect x="11" y="10" width="6" height="20" rx="3" fill="#5aa152"/><path d="M11 18H7v-5M17 22h4v-6" stroke="#5aa152" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="14" cy="9" r="2.5" fill="${c}"/>`,
-  c => `<path d="M14 30V16" stroke="#3f7d3a" stroke-width="2.5"/><path d="M14 8l2 4 4 .6-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.6z" fill="${c}"/><path d="M14 26c-5 0-7-3-7-5 3 0 6 2 7 5z" fill="#4f9a48"/>`
+/* ---------- live window: sky that follows the clock ---------- */
+const SKY = [
+  // hour, zenith, middle, horizon, cloud, wall, stars
+  [0, '#0b1220', '#121d33', '#1d2a42', '#2b3242', '#3a3733', 1],
+  [4.5, '#121a2c', '#1f2a44', '#3a4058', '#3a3f4d', '#423e39', .9],
+  [5.75, '#56627a', '#a8939a', '#dcb4a0', '#c9b7b2', '#9a9088', .15],
+  [7, '#4f84b5', '#93b6d2', '#efe3cc', '#f3efe6', '#ddd5c8', 0],
+  [12.5, '#7ea3c2', '#b6c8d4', '#e8e5dc', '#f4f2ec', '#e6e0d5', 0],
+  [16.3, '#7f9cb7', '#bfc4c4', '#e6d4b6', '#efe6d6', '#ddd2c0', 0],
+  [17.6, '#625f85', '#b98667', '#e2ae68', '#e8be97', '#c9a88a', 0],
+  [18.6, '#2c3350', '#5f5468', '#a8786a', '#6d5f6a', '#6c625e', .35],
+  [19.6, '#0e1626', '#17223a', '#24314a', '#2b3140', '#3a3733', 1],
+  [24, '#0b1220', '#121d33', '#1d2a42', '#2b3242', '#3a3733', 1]
 ];
-const FLOWERS = ['#e2557a', '#f29d38', '#8a63d2', '#e0473c', '#2f8fd8', '#d94fb0', '#f2c230'];
-function dayIndex(k) { return Math.round(parseDay(k).getTime() / 864e5); }
-function plantSvg(k) {
-  const i = dayIndex(k), c = FLOWERS[i % FLOWERS.length];
-  return `<svg class="plant" viewBox="0 0 28 40" aria-hidden="true">${PLANTS[i % PLANTS.length](c)}<path d="M7 30h14l-2 9H9z" fill="#b8653a"/><rect x="6" y="29" width="16" height="3" rx="1" fill="#9c5230"/></svg>`;
+const hex2 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixHex = (a, b, t) => '#' + hex2(a).map((v, i) => Math.round(v + (hex2(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+let skyOverride = null;
+const SUNRISE = 6, SUNSET = 18.5;
+function skyAt(h) {
+  let i = 0; while (i < SKY.length - 2 && h >= SKY[i + 1][0]) i++;
+  const a = SKY[i], b = SKY[i + 1], t = (h - a[0]) / (b[0] - a[0]);
+  const s = {z: mixHex(a[1], b[1], t), m: mixHex(a[2], b[2], t), hz: mixHex(a[3], b[3], t), cl: mixHex(a[4], b[4], t), wall: mixHex(a[5], b[5], t), stars: a[6] + (b[6] - a[6]) * t};
+  s.day = h >= SUNRISE && h < SUNSET;
+  const f = s.day ? (h - SUNRISE) / (SUNSET - SUNRISE) : (((h - SUNSET) + 24) % 24) / (24 - SUNSET + SUNRISE);
+  s.frac = f; s.elev = Math.sin(Math.PI * f);
+  return s;
 }
+function paintSky() {
+  const el = document.getElementById('hero'); if (!el) return;
+  const now = new Date(), h = skyOverride ?? (now.getHours() + now.getMinutes() / 60);
+  const s = skyAt(h);
+  const st = el.style;
+  st.setProperty('--z', s.z); st.setProperty('--m', s.m); st.setProperty('--hz', s.hz);
+  st.setProperty('--cl', s.cl); st.setProperty('--wall', s.wall); st.setProperty('--stars', s.stars.toFixed(2));
+  st.setProperty('--ox', (8 + 84 * s.frac).toFixed(1) + '%');
+  st.setProperty('--oy', (78 - 62 * s.elev).toFixed(1) + '%');
+  st.setProperty('--sun', s.day ? (0.25 + 0.75 * s.elev).toFixed(2) : '0');
+  st.setProperty('--moon', s.day ? '0' : (0.35 + 0.65 * s.elev).toFixed(2));
+  st.setProperty('--skew', (-38 + 76 * s.frac).toFixed(1) + 'deg');
+  const darkWall = hex2(s.wall).reduce((a, v) => a + v, 0) / 3 < 110;
+  el.classList.toggle('dusk', darkWall);
+  el.classList.toggle('isday', s.day);
+  const lab = el.querySelector('.scrubNow'); if (lab) lab.textContent = skyOverride === null ? 'Live' : p2(Math.floor(h)) + ':' + p2(Math.round((h % 1) * 60));
+}
+const BOTANY = [
+  // Sunday: single poppy
+  `<path d="M20 46V22" stroke="currentColor" stroke-width="1.6"/><path d="M20 30c-5-1-7-5-7-8 4 1 6 4 7 8" fill="currentColor"/><path d="M20 22c-6 0-9-4-8-8 3-3 6-1 8 2 2-3 5-5 8-2 1 4-2 8-8 8z" fill="var(--bloom)"/><circle cx="20" cy="17" r="1.8" fill="currentColor"/>`,
+  // Monday: olive sprig in a bottle
+  `<path d="M16 46h8l-1-12h-6z" fill="currentColor" opacity=".55"/><path d="M20 35V10M20 28l-6-4M20 22l6-4M20 16l-5-4" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="13" cy="23.5" rx="3" ry="1.5" transform="rotate(30 13 23.5)" fill="currentColor"/><ellipse cx="27" cy="17.5" rx="3" ry="1.5" transform="rotate(-30 27 17.5)" fill="currentColor"/><ellipse cx="14.5" cy="11.5" rx="3" ry="1.5" transform="rotate(35 14.5 11.5)" fill="currentColor"/><circle cx="22" cy="12" r="1.6" fill="var(--bloom)"/>`,
+  // Tuesday: ceramic teacup
+  `<path d="M9 30h20l-2 12c-.4 2-2 3-4 3h-8c-2 0-3.6-1-4-3z" fill="currentColor"/><path d="M29 33c4 0 5 2 5 4s-2 4-6 4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M6 46h26" stroke="currentColor" stroke-width="2"/><path d="M16 26c-2-3 2-4 0-7M22 26c-2-3 2-4 0-7" stroke="currentColor" stroke-width="1" fill="none" opacity=".5"/>`,
+  // Wednesday: small fern
+  `<path d="M13 46h14l-2-9H15z" fill="currentColor" opacity=".6"/><path d="M20 37C20 26 16 18 10 12M20 37c0-11 4-19 10-25M20 37V10" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M12 15l-3 1M14 19l-4 1M16 24l-4 2M28 15l3 1M26 19l4 1M24 24l4 2M20 14l-3-1M20 18l3-1M20 23l-3-1" stroke="currentColor" stroke-width="1.6"/>`,
+  // Thursday: folded paper boat
+  `<path d="M6 36h28l-5 8H11z" fill="currentColor"/><path d="M12 36l8-16 8 16z" fill="currentColor" opacity=".55"/><path d="M20 20v16" stroke="var(--wall-ink)" stroke-width=".8"/><path d="M4 46h32" stroke="currentColor" stroke-width="1.2" opacity=".5"/>`,
+  // Friday: stacked pebbles
+  `<ellipse cx="20" cy="42" rx="12" ry="4.5" fill="currentColor"/><ellipse cx="19" cy="34.5" rx="8.5" ry="3.6" fill="currentColor" opacity=".8"/><ellipse cx="20.5" cy="28.5" rx="5.6" ry="2.8" fill="currentColor" opacity=".65"/><ellipse cx="20" cy="24" rx="3" ry="1.8" fill="var(--bloom)"/>`,
+  // Saturday: sprouting bulb
+  `<path d="M12 46h16l-1.5-8h-13z" fill="currentColor" opacity=".6"/><path d="M20 38c-6 0-8-4-6-8 1-2 4-3 6-6 2 3 5 4 6 6 2 4 0 8-6 8z" fill="currentColor"/><path d="M20 25c0-6-3-10-6-13M20 25c1-6 4-11 8-14" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M28 11c1 2 0 4-2 5" stroke="var(--bloom)" stroke-width="2" fill="none"/>`
+];
+const BLOOMS = ['#b4553f', '#7a8a4a', '#9b6b4a', '#5f7d55', '#a99a7a', '#8a7e70', '#7c9a5a'];
+function botany(k, cls) {
+  const d = parseDay(k).getDay();
+  return `<svg class="${cls}" viewBox="0 0 40 48" aria-hidden="true" style="--bloom:${BLOOMS[d]}">${BOTANY[d]}</svg>`;
+}
+function heroHtml(today, doses) {
+  const taken = S.taken[today] || {}, uns = S.unsure[today] || {};
+  const anyUnsure = doses.some(d => uns[d.key] && !taken[d.key]);
+  const allDone = doses.length > 0 && doses.every(d => taken[d.key]);
+  const nm = nowAdj();
+  const next = doses.find(d => !taken[d.key] && sortMin(d.t) >= nm - 120) || doses.find(d => !taken[d.key]);
+  const last = doses.filter(d => taken[d.key] && taken[d.key] !== 'later').map(d => taken[d.key]).pop();
+  const td = parseDay(today);
+  let plate, word;
+  if (!doses.length) { word = S.meds.length ? 'FREE DAY' : 'SET UP'; plate = '—'; }
+  else if (anyUnsure) { word = 'CHECK'; plate = 'BOX'; }
+  else if (allDone) { word = 'ALL TAKEN'; plate = last || 'DONE'; }
+  else { word = 'NEXT'; plate = next ? next.t : '—'; }
+  const state = !doses.length ? 'none' : anyUnsure ? 'unsure' : allDone ? 'done' : 'waiting';
+  return `<section id="hero" class="room st-${state}" aria-label="${esc(word + ' ' + plate)}">
+    <div class="casing"><div class="glass">
+      <div class="sky2"></div><div class="stars2"></div><div class="orb2"></div>
+      <div class="band b1"></div><div class="band b2"></div><div class="band b3"></div>
+      <div class="shade"><i></i></div><div class="frost"></div><div class="mull"></div>
+    </div></div>
+    <div class="beam" aria-hidden="true"><i></i></div>
+    <div class="ledge">
+      <button class="flip" data-act="flip" aria-label="${esc(td.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'}))}"><span>${esc(td.toLocaleDateString('en', {weekday: 'short'}).toUpperCase())}</span><b>${p2(td.getDate())}</b></button>
+      ${botany(today, 'sil')}
+      <div class="plate" role="status"><span>${esc(word)}</span><b>${esc(plate)}</b></div>
+      <div class="lantern" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="pool" aria-hidden="true"></div>
+    <div class="hush" aria-hidden="true"></div>
+    <div class="scrub" hidden><span class="scrubNow">Live</span>${[['Dawn', 6], ['Morning', 9], ['Noon', 12.5], ['Golden', 17.8], ['Dusk', 18.8], ['Night', 22], ['Live', -1]].map(([n, v]) => `<button data-sky="${v}">${n}</button>`).join('')}</div>
+  </section>`;
+}
+let flipTaps = [];
+setInterval(() => { if (document.visibilityState === 'visible') paintSky(); }, 60000);
+
+/* ---------- sun and moon window ---------- */
+function dayIndex(k) { return Math.round(parseDay(k).getTime() / 864e5); }
 const isDayTime = t => { const h = +t.slice(0, 2); return h >= 5 && h < 17; };
 function stampText(k, v) {
   const wd = parseDay(k).toLocaleDateString([], {weekday: 'short'});
@@ -793,12 +940,12 @@ function windowCard(d, st, k, opening) {
   const scene = `<div class="scene ${day ? 'sun' : 'moon'} st-${st}${opening ? ' opening' : ''}" style="--tint:${tint}deg" aria-hidden="true">
     <div class="sky"><i class="orb"></i><i class="stars"></i><i class="fog"></i><i class="cloud c1"></i><i class="cloud c2"></i></div>
     <i class="sh l"></i><i class="sh r"></i>
-    <div class="sill">${card}${plantSvg(k)}<i class="lamp"></i>${stamp}</div>
+    <div class="sill">${card}${botany(k, 'plant')}<i class="lamp"></i>${stamp}</div>
   </div>`;
   const STATUS = {
     waiting: 'Not taken yet', due: 'Time to take it now', late: 'Not taken yet',
     taken: taken[d.key] === 'later' ? 'Taken (marked later)' : `Taken at ${taken[d.key]}`,
-    unsure: 'Not sure if taken', missed: 'Not marked as taken', future: 'Planned'
+    unsure: 'Check before taking', missed: 'Not marked as taken', future: 'Planned'
   };
   let act = '';
   if (st === 'taken') act = `<div class="locked">${ICON.check} Done for this time</div><button class="link small" data-undo="${esc(d.key)}">Tapped by mistake? Undo</button>`;
@@ -814,7 +961,27 @@ function windowCard(d, st, k, opening) {
     </div></article>`;
 }
 let justOpened = null, undoT = null;
+function detent() {
+  if (!actx || S.profile.mute) return;
+  try {
+    const n = actx.createBufferSource(), buf = actx.createBuffer(1, Math.floor(actx.sampleRate * 0.03), actx.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / ch.length, 3);
+    const f = actx.createBiquadFilter(), g = actx.createGain();
+    f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = 1.2; g.gain.value = 0.35;
+    n.buffer = buf; n.connect(f); f.connect(g); g.connect(actx.destination); n.start();
+  } catch (e) {}
+}
 function chimeDone() {
+  if (!actx || S.profile.mute) return;
+  try {
+    const t0 = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(150, t0); o.frequency.exponentialRampToValueAtTime(70, t0 + 0.12);
+    g.gain.setValueAtTime(0.5, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + 0.18);
+  } catch (e) {}
+  chimeTick();
+}
+function chimeTick() {
   if (!actx) return;
   try {
     [523, 784].forEach((f, i) => {
@@ -848,7 +1015,7 @@ let holdT = null, holdBtn = null, quietUntil = 0;
 $('#app').addEventListener('pointerdown', e => {
   const b = e.target.closest('[data-hold]'); if (!b) return;
   unlockAudio(); holdBtn = b; b.classList.add('holding');
-  holdT = setTimeout(() => { holdT = null; const k = b.dataset.hold; b.classList.remove('holding'); holdBtn = null; quietUntil = Date.now() + 700; markTaken(k); }, 650);
+  detent(); holdT = setTimeout(() => { holdT = null; const k = b.dataset.hold; b.classList.remove('holding'); holdBtn = null; quietUntil = Date.now() + 700; markTaken(k); }, 450);
 });
 function cancelHold(e) {
   if (!holdBtn) return;
@@ -867,6 +1034,7 @@ function render(top) {
   document.documentElement.classList.toggle('xl', !!S.profile.big);
   const y = window.scrollY;
   $('#app').innerHTML = VIEWS[view]();
+  paintSky();
   document.querySelectorAll('nav a').forEach(a => a.dataset.v === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   window.scrollTo(0, top ? 0 : y);
 }
@@ -878,6 +1046,11 @@ $('#app').addEventListener('click', e => {
   const day = sel || mt;
   if (D.hold) { if (e.detail === 0) markTaken(D.hold); }
   else if (D.take) markTaken(D.take);
+  else if (D.act === 'flip') {
+    const t = Date.now(); flipTaps = flipTaps.filter(x => t - x < 700); flipTaps.push(t);
+    if (flipTaps.length >= 3) { flipTaps = []; const sc = document.querySelector('#hero .scrub'); if (sc) sc.hidden = !sc.hidden; }
+  }
+  else if (D.sky !== undefined) { skyOverride = +D.sky < 0 ? null : +D.sky; paintSky(); }
   else if (D.unsure) { (S.unsure[day] = S.unsure[day] || {})[D.unsure] = 1; save(); render(); }
   else if (D.sure) { if (S.unsure[day]) delete S.unsure[day][D.sure]; save(); render(); }
   else if (D.undo) {
@@ -892,11 +1065,13 @@ $('#app').addEventListener('click', e => {
   else if (D.edit) medDialog(D.edit);
   else if (D.rm) { const m = S.meds.find(x => x.id === D.rm); ask('Remove this medicine?', `${m ? m.name : 'It'} will no longer show on the Medicines screen.`, 'Remove', () => { S.meds = S.meds.filter(x => x.id !== D.rm); save(); render(); }); }
   else if (D.size !== undefined) { S.profile.big = D.size === '1'; save(); render(); }
-  else if (D.act) ACT[D.act] && ACT[D.act](b);
+  else if (D.act && D.act !== 'flip') ACT[D.act] && ACT[D.act](b);
 });
 
 const ACT = {
   greetOk() { S.profile.greet = false; S.profile.greetYear = new Date().getFullYear(); save(); render(); },
+  soundOn() { S.profile.mute = false; save(); render(); },
+  soundOff() { S.profile.mute = true; save(); render(); },
   cal() { calOpen = !calOpen; calMonth = null; render(); },
   goToday() { sel = medToday(); calMonth = null; render(); },
   install: installDialog,

@@ -1,6 +1,6 @@
 // Opens My Day instantly from the phone's cache and works without internet.
 // Each open also fetches the newest version in the background; it shows the next time.
-const CACHE = 'my-day-v4';
+const CACHE = 'my-day-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
