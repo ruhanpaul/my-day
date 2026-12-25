@@ -114,7 +114,7 @@ details summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
 .day.all i,.k.all{background:var(--okInk)}.day.some i,.k.some{background:var(--dueLine)}.day.none i,.k.none{background:var(--lateInk)}.day.open i,.day.plan i{background:var(--line)}
 .day.today{border-color:var(--pri)}
 .day.sel{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
-.day.sel i{box-shadow:0 0 0 2px var(--priInk)}
+.day.sel.all i,.day.sel.some i,.day.sel.none i,.day.sel.open i,.day.sel.plan i{box-shadow:0 0 0 2px var(--priInk)}
 .day.out{opacity:.45}
 .cal{padding:12px}
 .calHead{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;text-align:center;margin-bottom:8px}
@@ -380,7 +380,7 @@ function viewToday() {
     <div class="dayName"><b>${esc(selLabel)}</b><span>${esc(selD.toLocaleDateString([], {day: 'numeric', month: 'long', year: selD.getFullYear() === now.getFullYear() ? undefined : 'numeric'}))}</span></div>
     <button data-step="1" aria-label="Next day">›</button>
   </div>
-  <div class="dgrid week">${week.map(k => `<div class="wk"><span class="small muted">${esc(parseDay(k).toLocaleDateString([], {weekday: 'narrow'}))}</span>${dayCell(k, today)}</div>`).join('')}</div>
+  <div class="dgrid wstrip">${week.map(k => `<div class="wk"><span class="small muted">${esc(parseDay(k).toLocaleDateString([], {weekday: 'narrow'}))}</span>${dayCell(k, today)}</div>`).join('')}</div>
   <div class="grid2" style="margin:10px 0 4px">
     <button data-act="cal" aria-expanded="${calOpen}">${calOpen ? 'Hide calendar' : 'Show calendar'}</button>
     <button data-act="goToday" ${sel === today ? 'disabled' : ''}>Back to today</button>
