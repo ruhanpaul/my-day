@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily companion</title>
+<meta name="author" content="Electron">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Day">
+<meta name="theme-color" content="#0b4f8a">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101214);--ink:light-dark(#111418,#f3f5f7);--soft:light-dark(#4a5260,#b9c0ca);
+--card:light-dark(#f1f4f8,#1d2125);--line:light-dark(#c9d1db,#3a4149);
+--pri:light-dark(#0b4f8a,#7ab8f5);--priInk:light-dark(#ffffff,#0b1a2a);
+--due:light-dark(#fff0d6,#4a3410);--dueLine:light-dark(#e07b00,#ffb347);
+--ok:light-dark(#e3f4e8,#14331f);--okInk:light-dark(#135f2c,#8be0a6);
+--late:light-dark(#fde6e4,#4a1d1a);--lateInk:light-dark(#a3261b,#ffaaa1);
+--fs:20px;--sa-b:env(safe-area-inset-bottom,0px);--sa-t:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.xl{--fs:24px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.45 "Atkinson Hyperlegible",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:calc(16px + var(--sa-t)) 16px calc(120px + var(--sa-b))}
+h1{font-size:1.7em;line-height:1.1;margin:.2em 0 .1em}
+h2{font-size:1.25em;line-height:1.2;margin:1.4em 0 .5em}
+h3{font-size:1.05em;margin:1em 0 .4em}
+p{margin:.4em 0}
+.date{color:var(--soft);font-size:1em;margin:0 0 .6em}
+.muted{color:var(--soft)}
+.small{font-size:.8em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:16px;min-height:60px;padding:.4em 1em;font-weight:700;background:var(--card);border:2px solid var(--line);touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--dueLine);outline-offset:2px}
+button.pri{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+button.wide{width:100%}
+button.link{background:none;border:0;min-height:48px;padding:.2em .4em;color:var(--pri);text-decoration:underline;font-weight:700}
+button:active{transform:scale(.98)}
+input,select,textarea{width:100%;min-height:60px;border:2px solid var(--line);border-radius:14px;padding:.35em .6em;background:var(--bg);font-size:max(16px,1em)}
+textarea{min-height:120px}
+label{display:block;font-weight:700;margin:.8em 0 .3em}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;border:2px solid transparent}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grow{flex:1 1 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center}
+.dose .t{font-size:1.35em;font-weight:700;line-height:1.1}
+.dose .n{font-weight:700}
+.dose .s{font-size:.85em;color:var(--soft)}
+.dose button{min-width:7em;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+:root.xl .dose{grid-template-columns:minmax(0,1fr)}:root.xl .dose button{width:100%}
+.dose.due{background:var(--due);border-color:var(--dueLine)}
+.dose.late{background:var(--late);border-color:var(--lateInk)}
+.dose.taken{background:var(--ok)}
+.dose.taken .tag{color:var(--okInk);font-weight:700}
+.tag{display:inline-block;font-weight:700}
+.due .tag{color:light-dark(#8a4b00,#ffcf8a)}
+.late .tag{color:var(--lateInk)}
+.hero{background:var(--pri);color:var(--priInk);border-radius:24px;padding:20px;margin:8px 0 16px}
+.hero h2{margin:0 0 .3em;font-size:1.5em}
+.hero p{font-size:1.05em}
+.hero button{background:var(--priInk);color:var(--pri);border-color:var(--priInk);margin-top:.6em}
+.bar{height:22px;border-radius:11px;background:light-dark(#d9e0e8,#2c3339);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:11px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:12px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:.75em;color:var(--soft)}
+.week b{display:block;width:70%;background:var(--pri);border-radius:6px 6px 2px 2px;min-height:3px}
+.week .today{color:var(--ink);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tiles button{min-height:96px;font-size:1.05em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.15}
+.tiles svg{width:34px;height:34px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.entry .v{font-weight:700;font-size:1.1em}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:8px 8px calc(8px + var(--sa-b));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:16px;color:var(--soft);text-decoration:none;font-weight:700;font-size:.9em;gap:2px}
+nav a svg{width:30px;height:30px}
+nav a[aria-current=page]{background:var(--pri);color:var(--priInk)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{padding:.3em .4em;line-height:1.15}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--priInk);border-color:var(--pri)}
+.feel{display:grid;gap:12px}
+.feel button{min-height:76px;font-size:1.15em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-weight:700}
+.chip button{min-height:44px;min-width:44px;padding:0;border-radius:999px;border:0;background:none}
+.timeRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.timeRow button{min-width:60px}
+dialog{border:0;border-radius:24px;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .in{padding:20px;overflow:auto;max-height:calc(100dvh - 24px)}
+dialog h2{margin-top:0}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--sa-b));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:999px;font-weight:700;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.warn{background:var(--late);color:var(--lateInk);border-radius:16px;padding:12px 14px;font-weight:700}
+.steps{padding-left:1.3em}.steps li{margin:.35em 0}
+details summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+hr{border:0;border-top:2px solid var(--line);margin:24px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><h1>My day</h1><p class="muted">Loading…</p></main>
+<nav aria-label="Sections">
+  <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Today</a>
+  <a href="#health" data-v="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Health</a>
+  <a href="#setup" data-v="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Setup</a>
+</nav>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const KEY = 'dailyCompanion.v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2 = n => String(n).padStart(2, '0');
+const dk = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const toMin = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + (m || 0); };
+const fmtT = t => { const d = new Date(); d.setHours(Math.floor(toMin(t) / 60), toMin(t) % 60, 0, 0); return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); };
+const fmtClock = d => d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+const parseDay = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+
+const blank = () => ({
+  profile: {name: '', from: '', message: '', birthday: '', greet: false, greetYear: 0, big: false},
+  meds: [], walk: {goal: 30, time: '', active: null},
+  taken: {}, walks: {}, logs: []
+});
+
+let canSave = true;
+let S = load();
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const o = JSON.parse(raw), b = blank(); return {...b, ...o, profile: {...b.profile, ...o.profile}, walk: {...b.walk, ...o.walk}}; }
+    localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test');
+  } catch (e) { canSave = false; }
+  return blank();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; }
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+
+/* ---------- small helpers ---------- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+const dlg = $('#dlg');
+function openDlg(html, bind) { $('#dlgIn').innerHTML = html; try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } bind && bind($('#dlgIn')); const f = $('#dlgIn').querySelector('[autofocus]'); f && setTimeout(() => f.focus(), 50); }
+function closeDlg() { try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); } }
+function ask(title, text, yes, onYes) {
+  openDlg(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="actions"><button data-a="no">Cancel</button><button class="pri" data-a="yes">${esc(yes)}</button></div>`, el => {
+    el.querySelector('[data-a=no]').onclick = closeDlg;
+    el.querySelector('[data-a=yes]').onclick = () => { closeDlg(); onYes(); };
+  });
+}
+let actx;
+function unlockAudio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); } catch (e) {} }
+function chime() {
+  if (!actx) return;
+  try {
+    [660, 880, 990].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.35;
+      o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.65);
+    });
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', unlockAudio, {once: true});
+
+const ICON = {
+  check: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  bp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1-2 2 4 1-2h3"/></svg>',
+  sugar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+  weight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0M12 10l1.5-2"/></svg>',
+  feel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8 11h8M8 15h8M8 7h5"/></svg>'
+};
+
+/* ---------- medicines ---------- */
+function dosesToday() {
+  const out = [];
+  S.meds.forEach(m => (m.times || []).forEach(t => out.push({m, t, key: m.id + '@' + t})));
+  return out.sort((a, b) => toMin(a.t) - toMin(b.t));
+}
+function doseState(d, takenMap, nm) {
+  if (takenMap[d.key]) return 'taken';
+  const diff = nm - toMin(d.t);
+  if (diff < 0) return 'upcoming';
+  return diff <= 120 ? 'due' : 'late';
+}
+let lastDueKeys = null;
+function nextLine(doses, taken, nm) {
+  const due = doses.filter(d => ['due', 'late'].includes(doseState(d, taken, nm)));
+  if (due.length) return `<p class="warn" style="background:var(--due);color:inherit;border:2px solid var(--dueLine)">Time for: ${due.map(d => esc(d.m.name)).join(', ')}</p>`;
+  const nx = doses.find(d => doseState(d, taken, nm) === 'upcoming');
+  if (nx) return `<p class="muted">Next medicine at <b style="color:var(--ink)">${esc(fmtT(nx.t))}</b></p>`;
+  return doses.length ? '<p class="muted">All of today\'s medicines are taken.</p>' : '';
+}
+
+/* ---------- walk ---------- */
+const walkMinutes = k => (S.walks[k] || []).reduce((a, w) => a + w.min, 0);
+function addWalk(min, day) {
+  const k = day || dk(new Date());
+  (S.walks[k] = S.walks[k] || []).push({min, at: fmtClock(new Date())});
+  save();
+}
+
+/* ---------- views ---------- */
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+function birthdayToday() {
+  const b = S.profile.birthday; if (!b) return false;
+  const d = new Date(); return b.slice(5) === p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+}
+function showBirthday() {
+  const P = S.profile, y = new Date().getFullYear();
+  if (!P.message && !birthdayToday()) return false;
+  if (P.greet) return true;
+  return birthdayToday() && P.greetYear !== y;
+}
+
+function viewToday() {
+  const P = S.profile, now = new Date(), k = dk(now), nm = nowMin();
+  const taken = S.taken[k] || {};
+  const doses = dosesToday();
+  let nextMarked = false;
+  const dueKeys = [];
+  const rows = doses.map(d => {
+    const st = doseState(d, taken, nm);
+    if (st === 'due') dueKeys.push(d.key);
+    let tag = '';
+    if (st === 'taken') tag = `Taken at ${esc(taken[d.key])}`;
+    else if (st === 'due') tag = 'Time to take it now';
+    else if (st === 'late') tag = 'Not taken yet';
+    else if (!nextMarked) { tag = 'Next'; nextMarked = true; }
+    const btn = st === 'taken'
+      ? `<button data-undo="${esc(d.key)}" aria-label="Undo ${esc(d.m.name)} at ${esc(fmtT(d.t))}">Undo</button>`
+      : `<button class="pri" data-take="${esc(d.key)}">${ICON.check} Taken</button>`;
+    return `<div class="card dose ${st}">
+      <div><div class="t">${esc(fmtT(d.t))}</div><div class="n">${esc(d.m.name)}${d.m.dose ? ' · ' + esc(d.m.dose) : ''}</div>
+      ${d.m.note ? `<div class="s">${esc(d.m.note)}</div>` : ''}${tag ? `<div class="tag small">${tag}</div>` : ''}</div>${btn}</div>`;
+  }).join('');
+  if (lastDueKeys && dueKeys.some(x => !lastDueKeys.includes(x)) && document.visibilityState === 'visible') chime();
+  lastDueKeys = dueKeys;
+
+  const done = doses.filter(d => taken[d.key]).length;
+  const W = S.walk, wm = walkMinutes(k), goal = Math.max(1, +W.goal || 30);
+  const week = [...Array(7)].map((_, i) => { const d = new Date(now); d.setDate(d.getDate() - 6 + i); return d; });
+  const maxM = Math.max(goal, ...week.map(d => walkMinutes(dk(d))));
+  const weekHtml = week.map((d, i) => {
+    const m = walkMinutes(dk(d));
+    return `<div class="${i === 6 ? 'today' : ''}" aria-label="${esc(d.toLocaleDateString([], {weekday: 'long'}))}: ${m} minutes"><span>${m || ''}</span><b style="height:${Math.round(m / maxM * 70)}%"></b>${esc(d.toLocaleDateString([], {weekday: 'narrow'}))}</div>`;
+  }).join('');
+  let walkCtl;
+  if (W.active) {
+    const mins = Math.max(0, Math.round((Date.now() - new Date(W.active).getTime()) / 60000));
+    walkCtl = `<p class="v"><b>Walking since ${esc(fmtClock(new Date(W.active)))}</b> · ${mins} min so far</p>
+      <button class="pri wide" data-act="walkEnd">I'm back home</button>
+      <div class="row" style="justify-content:center"><button class="link" data-act="walkCancel">Cancel this walk</button></div>`;
+  } else {
+    walkCtl = `<button class="pri wide" data-act="walkStart">Start a walk</button>
+      <p class="small muted" style="margin-top:12px">Already walked? Add it:</p>
+      <div class="grid2"><button data-add="10">+ 10 min</button><button data-add="20">+ 20 min</button></div>
+      ${(S.walks[k] || []).length ? '<div class="row" style="justify-content:center"><button class="link" data-act="walkUndo">Remove the last walk</button></div>' : ''}`;
+  }
+
+  return `
+  ${!canSave ? '<p class="warn">This phone is not letting the app save. Open it from its own web address in Safari, not inside another app.</p>' : ''}
+  <h1>${esc(greeting())}${P.name ? ', ' + esc(P.name) : ''}</h1>
+  <p class="date">${esc(now.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'}))}</p>
+  ${showBirthday() ? `<section class="hero" aria-label="Birthday message"><h2>Happy birthday${P.name ? ', ' + esc(P.name) : ''}!</h2>${P.message ? `<p>${esc(P.message).replace(/\n/g, '<br>')}</p>` : ''}${P.from ? `<p><b>With love, ${esc(P.from)}</b></p>` : ''}<button class="wide" data-act="greetOk">Thank you</button></section>` : ''}
+  ${nextLine(doses, taken, nm)}
+  <h2>Medicines${doses.length ? ` <span class="muted small">(${done} of ${doses.length} taken)</span>` : ''}</h2>
+  ${rows || `<div class="card"><p>No medicines added yet.</p><button class="pri wide" data-go="setup">Add medicines</button></div>`}
+  <h2>Today's walk</h2>
+  <div class="card">
+    ${W.time ? `<p class="small muted">Usual time: ${esc(fmtT(W.time))}</p>` : ''}
+    <p><b style="font-size:1.4em">${wm}</b> of ${goal} minutes${wm >= goal ? ' · <b>goal reached, well done</b>' : ''}</p>
+    <div class="bar" role="img" aria-label="${wm} of ${goal} minutes"><i style="width:${Math.min(100, wm / goal * 100)}%"></i></div>
+    <div style="margin-top:14px">${walkCtl}</div>
+    <div class="week" aria-label="Walks over the last 7 days">${weekHtml}</div>
+  </div>
+  <h2>How are you today?</h2>
+  <button class="wide" data-go="health">Add a health reading</button>`;
+}
+
+const LOG_TYPES = {
+  bp: {label: 'Blood pressure', icon: 'bp'},
+  sugar: {label: 'Sugar', icon: 'sugar'},
+  weight: {label: 'Weight', icon: 'weight'},
+  feel: {label: 'How I feel', icon: 'feel'},
+  note: {label: 'Note', icon: 'note'}
+};
+const SUGAR_WHEN = {before: 'Before food', after: 'After food', random: 'Any time'};
+const FEEL = {good: 'Feeling good', okay: 'Feeling okay', bad: 'Not feeling well'};
+function logText(l) {
+  switch (l.type) {
+    case 'bp': return `${l.sys}/${l.dia} mmHg${l.pulse ? ` · pulse ${l.pulse}` : ''}`;
+    case 'sugar': return `${l.val} mg/dL · ${SUGAR_WHEN[l.when] || ''}`;
+    case 'weight': return `${l.val} kg`;
+    case 'feel': return FEEL[l.val] || '';
+    case 'note': return l.text;
+  }
+  return '';
+}
+function dayLabel(k) {
+  const t = dk(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+  if (k === t) return 'Today'; if (k === dk(y)) return 'Yesterday';
+  return parseDay(k).toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'long'});
+}
+function viewHealth() {
+  const tiles = Object.entries(LOG_TYPES).map(([k, v]) => `<button data-log="${k}">${ICON[v.icon]}${esc(v.label)}</button>`).join('');
+  const recent = S.logs.slice().sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40);
+  const groups = {};
+  recent.forEach(l => (groups[l.at.slice(0, 10)] = groups[l.at.slice(0, 10)] || []).push(l));
+  const list = Object.entries(groups).map(([k, ls]) => `<h3>${esc(dayLabel(k))}</h3><div class="card">${ls.map(l => `
+    <div class="entry"><div><div class="small muted">${esc(LOG_TYPES[l.type]?.label || '')} · ${esc(l.at.slice(11, 16) ? fmtT(l.at.slice(11, 16)) : '')}</div><div class="v">${esc(logText(l))}</div></div>
+    <button data-del="${esc(l.id)}" aria-label="Delete this reading">Delete</button></div>`).join('')}</div>`).join('');
+  return `<h1>My health</h1><p class="date">Tap one to write it down.</p>
+  <div class="tiles">${tiles}</div>
+  <h2>Recent</h2>
+  ${list || '<p class="muted">Nothing written down yet.</p>'}
+  ${S.logs.length ? '<button class="wide" data-act="shareLog" style="margin-top:16px">Send last 30 days to family or doctor</button>' : ''}`;
+}
+
+function viewSetup() {
+  const P = S.profile, W = S.walk;
+  const meds = S.meds.map(m => `<div class="card"><div class="row"><div class="grow"><b>${esc(m.name)}</b>${m.dose ? ' · ' + esc(m.dose) : ''}
+    <div class="small muted">${(m.times || []).map(fmtT).map(esc).join(', ') || 'No time set'}${m.note ? ' · ' + esc(m.note) : ''}</div></div></div>
+    <div class="grid2" style="margin-top:10px"><button data-edit="${esc(m.id)}">Edit</button><button data-rm="${esc(m.id)}">Remove</button></div></div>`).join('');
+  return `<h1>Setup</h1><p class="date">Names, medicines and reminders. Everything stays on this phone.</p>
+  <h2>Medicines</h2>
+  ${meds || '<p class="muted">None yet.</p>'}
+  <button class="pri wide" data-act="addMed">Add a medicine</button>
+
+  <h2>Walk</h2>
+  <label for="wGoal">Daily walking goal (minutes)</label>
+  <input id="wGoal" type="number" inputmode="numeric" min="5" max="240" value="${esc(W.goal)}">
+  <label for="wTime">Usual walk time (optional)</label>
+  <input id="wTime" type="time" value="${esc(W.time)}">
+
+  <details class="card"><summary><b>Optional: alerts when the app is closed</b></summary>
+  <p>The app works fully in the browser. While it is open, it highlights each medicine at its time and plays a soft chime. If you also want the phone to alert him when the app is closed, this adds each time to the iPhone's own Calendar. Nothing gets installed.</p>
+  <button class="pri wide" data-act="ics">Add alerts to Calendar</button>
+  <div class="row" style="justify-content:center"><button class="link" data-act="icsShare">Or share the alerts file</button></div>
+  <p class="small muted">After changing medicines, delete the old alerts in Calendar and add them again.</p></details>
+
+  <h2>About him</h2>
+  <label for="pName">What should the app call him?</label>
+  <input id="pName" value="${esc(P.name)}" autocomplete="off">
+  <label for="pBday">His birthday</label>
+  <input id="pBday" type="date" value="${esc(P.birthday)}">
+  <label for="pMsg">Birthday message</label>
+  <textarea id="pMsg">${esc(P.message)}</textarea>
+  <label for="pFrom">From</label>
+  <input id="pFrom" value="${esc(P.from)}" autocomplete="off">
+  <p class="small muted">The message shows on the Today screen until he taps Thank you, and again on every birthday.</p>
+
+  <h2>Text size</h2>
+  <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-size="0" aria-pressed="${!P.big}">Large</button><button data-size="1" aria-pressed="${!!P.big}">Extra large</button></div>
+
+  <button class="pri wide" data-act="saveSetup" style="margin-top:24px">Save</button>
+
+  <hr>
+  <h2>Backup</h2>
+  <p>Everything is kept only on this phone. Copy a backup now and then and keep it somewhere safe, such as Notes or a message to yourself.</p>
+  <div class="grid2"><button data-act="backup">Copy backup</button><button data-act="restore">Restore</button></div>
+  <p class="small muted" style="margin-top:24px">A gift made by Electron.</p>`;
+}
+
+/* ---------- dialogs ---------- */
+function medDialog(id) {
+  const m = S.meds.find(x => x.id === id) || {id: uid(), name: '', dose: '', note: '', times: ['08:00']};
+  const times = (m.times && m.times.length ? m.times : ['08:00']).slice();
+  const timeRows = () => times.map((t, i) => `<div class="timeRow"><input type="time" data-ti="${i}" value="${esc(t)}" aria-label="Time ${i + 1}">${times.length > 1 ? `<button data-trm="${i}" aria-label="Remove this time">Remove</button>` : ''}</div>`).join('');
+  openDlg(`<h2>${S.meds.some(x => x.id === m.id) ? 'Edit medicine' : 'Add a medicine'}</h2>
+    <label for="mName">Medicine name</label><input id="mName" value="${esc(m.name)}" autocomplete="off" autofocus>
+    <label for="mDose">How much</label><input id="mDose" value="${esc(m.dose)}" placeholder="For example, 1 tablet" autocomplete="off">
+    <label for="mNote">Note (optional)</label><input id="mNote" value="${esc(m.note)}" placeholder="For example, after food" autocomplete="off">
+    <label>Times each day</label><div id="mTimes">${timeRows()}</div>
+    <button class="wide" data-a="addTime">Add another time</button>
+    <p class="warn" id="mErr" hidden></p>
+    <div class="actions"><button data-a="cancel">Cancel</button><button class="pri" data-a="save">Save</button></div>`, el => {
+    const box = el.querySelector('#mTimes');
+    const sync = () => box.querySelectorAll('[data-ti]').forEach(i => times[+i.dataset.ti] = i.value);
+    const redraw = () => { box.innerHTML = timeRows(); };
+    box.addEventListener('click', e => { const b = e.target.closest('[data-trm]'); if (b) { sync(); times.splice(+b.dataset.trm, 1); redraw(); } });
+    el.querySelector('[data-a=addTime]').onclick = () => { sync(); times.push('20:00'); redraw(); };
+    el.querySelector('[data-a=cancel]').onclick = closeDlg;
+    el.querySelector('[data-a=save]').onclick = () => {
+      sync();
+      const name = el.querySelector('#mName').value.trim();
+      const ts = [...new Set(times.filter(Boolean))].sort((a, b) => toMin(a) - toMin(b));
+      const err = el.querySelector('#mErr');
+      if (!name) { err.textContent = 'Please type the medicine name.'; err.hidden = false; return; }
+      if (!ts.length) { err.textContent = 'Please set at least one time.'; err.hidden = false; return; }
+      const rec = {id: m.id, name, dose: el.querySelector('#mDose').value.trim(), note: el.querySelector('#mNote').value.trim(), times: ts};
+      const i = S.meds.findIndex(x => x.id === m.id);
+      if (i >= 0) S.meds[i] = rec; else S.meds.push(rec);
+      save(); closeDlg(); render(); toast('Medicine saved');
+    };
+  });
+}
+
+function stampNow() { const d = new Date(); return dk(d) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+function addLog(rec) { S.logs.push({id: uid(), at: stampNow(), ...rec}); save(); closeDlg(); render(); toast('Saved'); }
+function numField(id, label, min, max, step) {
+  return `<label for="${id}">${label}</label><input id="${id}" type="number" inputmode="${step ? 'decimal' : 'numeric'}" ${step ? `step="${step}"` : ''} min="${min}" max="${max}">`;
+}
+function logDialog(type) {
+  const err = '<p class="warn" id="lErr" hidden></p>';
+  const btns = '<div class="actions"><button data-a="cancel">Cancel</button><button class="pri" data-a="save">Save</button></div>';
+  const bindCommon = (el, onSave) => {
+    el.querySelector('[data-a=cancel]').onclick = closeDlg;
+    const s = el.querySelector('[data-a=save]'); if (s) s.onclick = onSave;
+  };
+  const fail = (el, msg) => { const e = el.querySelector('#lErr'); e.textContent = msg; e.hidden = false; };
+  const num = (el, id) => { const v = el.querySelector('#' + id).value.trim(); return v === '' ? null : Number(v); };
+  if (type === 'bp') openDlg(`<h2>Blood pressure</h2>${numField('bSys', 'Upper number', 50, 260)}${numField('bDia', 'Lower number', 30, 160)}${numField('bPul', 'Pulse (optional)', 30, 220)}${err}${btns}`, el => {
+    el.querySelector('#bSys').autofocus = true;
+    bindCommon(el, () => {
+      const sys = num(el, 'bSys'), dia = num(el, 'bDia'), pulse = num(el, 'bPul');
+      if (!(sys >= 50 && sys <= 260) || !(dia >= 30 && dia <= 160)) return fail(el, 'Please check the two numbers.');
+      if (pulse !== null && !(pulse >= 30 && pulse <= 220)) return fail(el, 'Please check the pulse.');
+      addLog({type: 'bp', sys, dia, pulse});
+    });
+  });
+  if (type === 'sugar') {
+    let when = 'before';
+    openDlg(`<h2>Sugar</h2>${numField('sVal', 'Reading (mg/dL)', 20, 600)}<label>When was it taken?</label><div class="seg">${Object.entries(SUGAR_WHEN).map(([k, v]) => `<button data-w="${k}" aria-pressed="${k === when}">${v}</button>`).join('')}</div>${err}${btns}`, el => {
+      el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { when = b.dataset.w; el.querySelectorAll('[data-w]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+      bindCommon(el, () => { const v = num(el, 'sVal'); if (!(v >= 20 && v <= 600)) return fail(el, 'Please check the reading.'); addLog({type: 'sugar', val: v, when}); });
+    });
+  }
+  if (type === 'weight') openDlg(`<h2>Weight</h2>${numField('wVal', 'Weight (kg)', 20, 250, '0.1')}${err}${btns}`, el => {
+    bindCommon(el, () => { const v = num(el, 'wVal'); if (!(v >= 20 && v <= 250)) return fail(el, 'Please check the weight.'); addLog({type: 'weight', val: Math.round(v * 10) / 10}); });
+  });
+  if (type === 'feel') openDlg(`<h2>How do you feel today?</h2><div class="feel">${Object.entries(FEEL).map(([k, v]) => `<button data-f="${k}">${v}</button>`).join('')}</div><div class="actions" style="grid-template-columns:1fr"><button data-a="cancel">Cancel</button></div>`, el => {
+    el.querySelectorAll('[data-f]').forEach(b => b.onclick = () => addLog({type: 'feel', val: b.dataset.f}));
+    bindCommon(el);
+  });
+  if (type === 'note') openDlg(`<h2>Note</h2><label for="nTxt">Write anything to remember, such as how you slept or a question for the doctor.</label><textarea id="nTxt" autofocus></textarea>${err}${btns}`, el => {
+    bindCommon(el, () => { const t = el.querySelector('#nTxt').value.trim(); if (!t) return fail(el, 'The note is empty.'); addLog({type: 'note', text: t.slice(0, 2000)}); });
+  });
+}
+
+function textDialog(title, intro, text) {
+  openDlg(`<h2>${esc(title)}</h2><p>${esc(intro)}</p><textarea id="tOut" readonly style="min-height:200px">${esc(text)}</textarea><div class="actions" style="grid-template-columns:1fr"><button class="pri" data-a="close">Done</button></div>`, el => {
+    el.querySelector('[data-a=close]').onclick = closeDlg;
+    const t = el.querySelector('#tOut'); t.focus(); t.select();
+  });
+}
+async function copyOrShow(text, okMsg, title) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch (e) { textDialog(title, 'Select all the text below and copy it.', text); }
+}
+
+function summary() {
+  const cut = new Date(); cut.setDate(cut.getDate() - 30); const ck = dk(cut);
+  const ls = S.logs.filter(l => l.at.slice(0, 10) >= ck).sort((a, b) => a.at.localeCompare(b.at));
+  const head = `Health notes${S.profile.name ? ' for ' + S.profile.name : ''}, last 30 days`;
+  return head + '\n\n' + ls.map(l => `${l.at.slice(0, 10)} ${l.at.slice(11, 16)}  ${LOG_TYPES[l.type].label}: ${logText(l)}`).join('\n');
+}
+
+/* ---------- calendar file ---------- */
+function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function fold(line) {
+  const enc = new TextEncoder(); if (enc.encode(line).length <= 74) return line;
+  const out = []; let cur = '';
+  for (const ch of line) { if (enc.encode(cur + ch).length > 73) { out.push(cur); cur = ' ' + ch; } else cur += ch; }
+  out.push(cur); return out.join('\r\n');
+}
+function buildIcs() {
+  const d = new Date(), day = dk(d).replace(/-/g, '');
+  const stamp = d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const ev = [];
+  const add = (uidv, t, summ, desc) => {
+    const hm = t.replace(':', '');
+    ev.push(['BEGIN:VEVENT', `UID:${uidv}-${hm}@daily-companion`, `DTSTAMP:${stamp}`, `DTSTART:${day}T${hm}00`, 'DURATION:PT15M', 'RRULE:FREQ=DAILY',
+      `SUMMARY:${icsEsc(summ)}`, desc ? `DESCRIPTION:${icsEsc(desc)}` : '', 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(summ)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].filter(Boolean));
+  };
+  S.meds.forEach(m => (m.times || []).forEach(t => add('med-' + m.id, t, `Take ${m.name}${m.dose ? ' (' + m.dose + ')' : ''}`, m.note)));
+  if (S.walk.time) add('walk', S.walk.time, 'Time for a walk', `Goal: ${S.walk.goal} minutes`);
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Electron//Daily Companion//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Medicines and walks', ...ev.flat(), 'END:VCALENDAR'];
+  return {count: ev.length, text: lines.map(fold).join('\r\n') + '\r\n'};
+}
+function icsReady() {
+  const r = buildIcs();
+  if (!r.count) { toast('Add a medicine or a walk time first'); return null; }
+  return r;
+}
+function icsDownload() {
+  const r = icsReady(); if (!r) return;
+  try {
+    const url = URL.createObjectURL(new Blob([r.text], {type: 'text/calendar'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'reminders.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast('Opening the reminders…');
+  } catch (e) { icsShare(); }
+}
+async function icsShare() {
+  const r = icsReady(); if (!r) return;
+  try {
+    const f = new File([r.text], 'reminders.ics', {type: 'text/calendar'});
+    if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: 'Reminders'}); return; }
+    throw new Error('no share');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    textDialog('Reminders file', 'This phone could not open the file here. Copy this text into a file named reminders.ics, or open the app in Safari and try again.', r.text);
+  }
+}
+
+/* ---------- render & events ---------- */
+const VIEWS = {today: viewToday, health: viewHealth, setup: viewSetup};
+let view = 'today';
+function route() { const h = location.hash.slice(1); view = VIEWS[h] ? h : 'today'; render(true); }
+function render(top) {
+  document.documentElement.classList.toggle('xl', !!S.profile.big);
+  const y = window.scrollY;
+  $('#app').innerHTML = VIEWS[view]();
+  document.querySelectorAll('nav a').forEach(a => a.dataset.v === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  window.scrollTo(0, top ? 0 : y);
+}
+function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
+
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = dk(new Date()), D = b.dataset;
+  if (D.take) {
+    (S.taken[k] = S.taken[k] || {})[D.take] = fmtClock(new Date());
+    save(); render(); toast('Well done');
+  } else if (D.undo) {
+    if (S.taken[k]) delete S.taken[k][D.undo]; save(); render();
+  } else if (D.add) { addWalk(+D.add); render(); toast(`${D.add} minutes added`); }
+  else if (D.go) go(D.go);
+  else if (D.log) logDialog(D.log);
+  else if (D.del) ask('Delete this reading?', 'It will be removed from the list.', 'Delete', () => { S.logs = S.logs.filter(l => l.id !== D.del); save(); render(); });
+  else if (D.edit) medDialog(D.edit);
+  else if (D.rm) { const m = S.meds.find(x => x.id === D.rm); ask('Remove this medicine?', `${m ? m.name : 'It'} will no longer show on the Today screen.`, 'Remove', () => { S.meds = S.meds.filter(x => x.id !== D.rm); save(); render(); }); }
+  else if (D.size !== undefined) { S.profile.big = D.size === '1'; save(); render(); }
+  else if (D.act) ACT[D.act] && ACT[D.act](b);
+});
+
+const ACT = {
+  greetOk() { S.profile.greet = false; S.profile.greetYear = new Date().getFullYear(); save(); render(); },
+  walkStart() { S.walk.active = new Date().toISOString(); save(); render(); toast('Enjoy your walk'); },
+  walkEnd() {
+    const start = new Date(S.walk.active), mins = Math.round((Date.now() - start.getTime()) / 60000);
+    S.walk.active = null;
+    if (mins >= 1) { addWalk(Math.min(mins, 240), dk(start)); toast(`${Math.min(mins, 240)} minutes walked`); } else save();
+    render();
+  },
+  walkCancel() { S.walk.active = null; save(); render(); },
+  walkUndo() { const k = dk(new Date()); (S.walks[k] || []).pop(); save(); render(); },
+  addMed() { medDialog(null); },
+  saveSetup() {
+    const P = S.profile, val = id => $('#' + id).value.trim();
+    const msg = val('pMsg');
+    if (msg && msg !== P.message) P.greet = true;
+    Object.assign(P, {name: val('pName'), birthday: val('pBday'), message: msg, from: val('pFrom')});
+    const g = Math.round(+val('wGoal'));
+    S.walk.goal = g >= 5 && g <= 240 ? g : 30;
+    S.walk.time = val('wTime');
+    save(); render(); toast(canSave ? 'Saved' : 'Could not save on this phone');
+  },
+  ics: icsDownload,
+  icsShare,
+  async shareLog() {
+    const text = summary();
+    try { if (navigator.share) { await navigator.share({title: 'Health notes', text}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    copyOrShow(text, 'Copied. Paste it into a message.', 'Health notes');
+  },
+  backup() { copyOrShow(JSON.stringify(S), 'Backup copied', 'Backup'); },
+  restore() {
+    openDlg(`<h2>Restore a backup</h2><label for="rTxt">Paste the backup text here</label><textarea id="rTxt" autofocus></textarea><p class="warn" id="rErr" hidden></p><div class="actions"><button data-a="cancel">Cancel</button><button class="pri" data-a="ok">Restore</button></div>`, el => {
+      el.querySelector('[data-a=cancel]').onclick = closeDlg;
+      el.querySelector('[data-a=ok]').onclick = () => {
+        try {
+          const o = JSON.parse(el.querySelector('#rTxt').value);
+          if (!o || !Array.isArray(o.meds) || !Array.isArray(o.logs)) throw 0;
+          const b = blank(); S = {...b, ...o, profile: {...b.profile, ...o.profile}, walk: {...b.walk, ...o.walk}};
+          save(); closeDlg(); render(); toast('Backup restored');
+        } catch (e) { const r = el.querySelector('#rErr'); r.textContent = 'That text is not a backup from this app.'; r.hidden = false; }
+      };
+    });
+  }
+};
+
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { S = load(); render(); } });
+addEventListener('storage', e => { if (e.key === KEY) { S = load(); render(); } });
+setInterval(() => { if (document.visibilityState === 'visible' && !dlg.open && view === 'today') render(); }, 30000);
+route();
+
+try {
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {});
+} catch (e) {}
+}
+</script>
+</body>
+</html>
