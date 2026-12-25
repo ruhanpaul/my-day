@@ -498,7 +498,7 @@ function viewSetup() {
   <textarea id="pMsg">${esc(P.message)}</textarea>
   <label for="pFrom">From</label>
   <input id="pFrom" value="${esc(P.from)}" autocomplete="off">
-  <p class="small muted">The message shows on the Today screen until he taps Thank you, and again on every birthday.</p>
+  <p class="small muted">The message shows on the Medicines screen until he taps Thank you, and again on every birthday.</p>
 
   <h2>Text size</h2>
   <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-size="0" aria-pressed="${!P.big}">Large</button><button data-size="1" aria-pressed="${!!P.big}">Extra large</button></div>
@@ -737,7 +737,7 @@ $('#app').addEventListener('click', e => {
   else if (D.log) logDialog(D.log);
   else if (D.del) ask('Delete this reading?', 'It will be removed from the list.', 'Delete', () => { S.logs = S.logs.filter(l => l.id !== D.del); save(); render(); });
   else if (D.edit) medDialog(D.edit);
-  else if (D.rm) { const m = S.meds.find(x => x.id === D.rm); ask('Remove this medicine?', `${m ? m.name : 'It'} will no longer show on the Today screen.`, 'Remove', () => { S.meds = S.meds.filter(x => x.id !== D.rm); save(); render(); }); }
+  else if (D.rm) { const m = S.meds.find(x => x.id === D.rm); ask('Remove this medicine?', `${m ? m.name : 'It'} will no longer show on the Medicines screen.`, 'Remove', () => { S.meds = S.meds.filter(x => x.id !== D.rm); save(); render(); }); }
   else if (D.size !== undefined) { S.profile.big = D.size === '1'; save(); render(); }
   else if (D.act) ACT[D.act] && ACT[D.act](b);
 });
