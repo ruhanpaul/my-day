@@ -225,7 +225,7 @@ h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:.005em}
 .flip{position:relative;margin:0 0 20px;min-height:0;width:54px;padding:4px 0 5px;border:0;border-radius:4px;background:linear-gradient(#fbf8f1,#ece6d9);color:#2a2520;line-height:1;text-align:center;box-shadow:0 1px 0 #fff inset,0 3px 4px -1px rgba(0,0,0,.45);font-weight:400}
 .flip span{display:block;font:700 11px/1 var(--serif);letter-spacing:.12em;color:#9a3b2c;border-bottom:1px solid rgba(0,0,0,.12);padding-bottom:3px}
 .flip b{display:block;font:600 24px/1.05 var(--mono);font-variant-numeric:tabular-nums;margin-top:3px}
-.sil{width:34px;height:42px;margin-bottom:21px;color:rgba(40,30,22,.82);filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.sil{width:42px;height:50px;margin-bottom:20px;color:rgba(40,30,22,.82);filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .plate{margin:0 0 14px auto;padding:5px 12px;border-radius:3px;background:linear-gradient(#e2c48a,#b8924f 55%,#a88343);color:#3a2a12;text-align:center;line-height:1.05;box-shadow:0 1px 0 rgba(255,248,220,.8) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 2px 3px rgba(0,0,0,.35);min-width:92px}
 .plate span{display:block;font:700 11px/1.2 var(--serif);letter-spacing:.14em}
 .plate b{display:block;font:600 20px/1.1 var(--mono);font-variant-numeric:tabular-nums}
@@ -1047,7 +1047,7 @@ $('#app').addEventListener('click', e => {
   if (D.hold) { if (e.detail === 0) markTaken(D.hold); }
   else if (D.take) markTaken(D.take);
   else if (D.act === 'flip') {
-    const t = Date.now(); flipTaps = flipTaps.filter(x => t - x < 700); flipTaps.push(t);
+    const t = Date.now(); flipTaps = flipTaps.filter(x => t - x < 2500); flipTaps.push(t);
     if (flipTaps.length >= 3) { flipTaps = []; const sc = document.querySelector('#hero .scrub'); if (sc) sc.hidden = !sc.hidden; }
   }
   else if (D.sky !== undefined) { skyOverride = +D.sky < 0 ? null : +D.sky; paintSky(); }
